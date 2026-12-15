@@ -10,17 +10,17 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border bg-obsidian py-12 text-obsidian-muted">
+    <footer className="border-t border-secondary/25 bg-obsidian py-12 text-obsidian-muted">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 border-b border-border pb-10 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 border-b border-secondary/20 pb-10 md:grid-cols-12">
           <div className="space-y-3 md:col-span-5">
             <p className="font-display text-2xl font-semibold text-obsidian-foreground">
               {CONTACT_INFO.fullTitle}
             </p>
-            <p className="max-w-sm text-sm leading-relaxed text-foreground/90">
+            <p className="max-w-sm text-sm leading-relaxed text-obsidian-muted">
               {CONTACT_INFO.tagline}
             </p>
-            <p className="text-xs text-gold-text">{CONTACT_INFO.credentialShort}</p>
+            <p className="text-xs text-gold-soft">{CONTACT_INFO.credentialShort}</p>
           </div>
 
           <div className="space-y-2 text-sm md:col-span-3">
@@ -42,7 +42,7 @@ export function Footer() {
                       e.preventDefault();
                       scrollToSection(item.href);
                     }}
-                    className="transition-colors hover:text-secondary"
+                    className="text-obsidian-muted transition-colors hover:text-gold-soft"
                   >
                     {item.label}
                   </a>
@@ -59,7 +59,7 @@ export function Footer() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tabular-nums text-foreground transition-colors hover:text-secondary"
+                className="tabular-nums text-obsidian-foreground transition-colors hover:text-gold-soft"
               >
                 {CONTACT_INFO.whatsappDisplay}
               </a>
@@ -70,18 +70,18 @@ export function Footer() {
                 href={CONTACT_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground transition-colors hover:text-secondary"
+                className="text-obsidian-foreground transition-colors hover:text-gold-soft"
               >
                 {CONTACT_INFO.instagramHandle}
               </a>
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-obsidian-muted">
               Atendimento online em português · Brasil e exterior
             </p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-4 text-xs sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-obsidian-muted sm:flex-row sm:items-center">
           <p>© 2026 Ceane Santiago. Todos os direitos reservados.</p>
           <p>
             Em situações de urgência emocional no Brasil, ligue gratuitamente para o

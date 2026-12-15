@@ -129,7 +129,7 @@ export function HowItWorksSection() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-7 py-3.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+                  className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-7 py-3.5 text-sm font-bold tracking-wide text-secondary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
                 >
                   <span>Quero começar meu processo</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />

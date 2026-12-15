@@ -200,7 +200,7 @@ export function IdentificationAndCostSection() {
       {/* 4. A virada: não é falta de força */}
       <section
         id="virada"
-        className="border-b border-border bg-gradient-obsidian py-16 sm:py-24 lg:py-28"
+        className="border-b border-border bg-gradient-obsidian py-16 text-obsidian-foreground sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-10">
           <motion.div
@@ -210,14 +210,14 @@ export function IdentificationAndCostSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-6"
           >
-            <p className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm">
+            <p className="text-xs font-bold tracking-[0.04em] text-gold-soft sm:text-sm">
               03. A virada: não é falta de força
             </p>
-            <h2 className="font-display text-4xl leading-[1.06] font-medium text-foreground sm:text-5xl lg:text-[3.5rem]">
+            <h2 className="font-display text-4xl leading-[1.06] font-medium text-obsidian-foreground sm:text-5xl lg:text-[3.5rem]">
               O que ninguém te contou
             </h2>
 
-            <div className="mx-auto max-w-2xl space-y-5 pt-2 text-base leading-[1.85] text-muted-foreground sm:text-lg">
+            <div className="mx-auto max-w-2xl space-y-5 pt-2 text-base leading-[1.85] text-obsidian-muted sm:text-lg">
               <p>
                 Talvez você tenha aprendido cedo que precisava ser forte. Que não
                 podia dar trabalho. Que errar tinha consequência. Que descansar era
@@ -227,14 +227,14 @@ export function IdentificationAndCostSection() {
                 E você aprendeu tão bem que virou automático: estar sempre em alerta,
                 sempre disponível, sempre um passo à frente do que pode dar errado.
               </p>
-              <p className="text-foreground">
+              <p className="text-obsidian-foreground">
                 Isso não é um defeito seu, nem &ldquo;jeito de ser&rdquo;. É um padrão
                 que um dia te protegeu e hoje está te custando caro.
               </p>
             </div>
 
             <div className="mx-auto mt-8 max-w-3xl border-y border-secondary/45 py-7">
-              <p className="font-display text-2xl leading-snug font-medium italic text-gold-text sm:text-3xl">
+              <p className="font-display text-2xl leading-snug font-medium italic text-gold-soft sm:text-3xl">
                 E padrões podem ser compreendidos e transformados. Leveza se aprende.
               </p>
             </div>

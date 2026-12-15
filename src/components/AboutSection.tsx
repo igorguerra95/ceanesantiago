@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { MessageCircle } from 'lucide-react';
+import { Instagram, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO, IMAGES, getWhatsAppUrl } from '@/src/data/therapyData';
 import { EditorialImage } from '@/src/components/ui/Primitives';
 
@@ -91,15 +91,27 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
-              >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
-                <span>Quero conversar com a Ceane</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={CONTACT_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm border border-secondary/45 bg-surface-elevated px-5 py-3 text-sm font-normal text-foreground transition-colors duration-200 hover:border-secondary hover:text-gold-text"
+                >
+                  <Instagram className="h-4 w-4 text-secondary" strokeWidth={1.75} />
+                  <span>Instagram</span>
+                </a>
+
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-secondary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+                  <span>Quero conversar com a Ceane</span>
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>

@@ -13,6 +13,7 @@
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-gold-text: hsl(var(--gold-text));
+  --color-gold-soft: hsl(var(--gold-soft));
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-border: hsl(var(--border));
@@ -26,40 +27,41 @@
 }
 
 :root {
-  /* Fundo Preto Elegante · Letras Brancas · Detalhes Dourado Premium */
-  --background: 220 20% 4%; /* #08090C */
-  --foreground: 0 0% 98%; /* #FAFAFA */
-  --surface: 220 18% 8%; /* #111318 */
-  --surface-elevated: 220 18% 10%; /* #15181F */
-  --primary: 46 65% 52%; /* #D4AF37 */
-  --primary-foreground: 220 25% 6%; /* #0B0D12 */
-  --secondary: 46 65% 52%; /* #D4AF37 */
-  --secondary-foreground: 220 25% 6%; /* #0B0D12 */
-  --gold-text: 46 70% 60%; /* Dourado luminoso com contraste WCAG AAA em fundo preto */
-  --muted: 220 15% 14%;
-  --muted-foreground: 220 10% 78%; /* Branco suave para leitura confortável */
-  --border: 46 28% 22%; /* Hairline sutil com toque dourado */
+  /* Paleta fiel a leveza-site.vercel.app: Azul-Marinho Profundo (#0E1C2F) · Branco (#FFFFFF) · Dourado Champagne (#E3B65B / #E0A83E) */
+  --background: 215 54% 12%; /* #0E1C2F */
+  --foreground: 0 0% 100%; /* #FFFFFF */
+  --surface: 215 57% 9%; /* #0A1524 */
+  --surface-elevated: 215 49% 17%; /* #162841 */
+  --primary: 0 0% 100%; /* #FFFFFF */
+  --primary-foreground: 215 60% 11%; /* #0B1829 */
+  --secondary: 39 74% 58%; /* #E4AF46 */
+  --secondary-foreground: 215 60% 11%; /* #0B1829 */
+  --gold-text: 40 70% 63%; /* #E3B65B — Contraste WCAG AA (>8:1) sobre #0E1C2F */
+  --gold-soft: 42 74% 73%; /* #EED089 */
+  --muted: 215 42% 19%; /* #1C2E45 */
+  --muted-foreground: 214 24% 80%; /* #C0CCD9 */
+  --border: 215 36% 24%; /* #273B57 */
 
-  /* Superfícies escuras integradas */
-  --obsidian: 220 22% 5%;
-  --obsidian-surface: 220 18% 11%;
-  --obsidian-foreground: 0 0% 98%;
-  --obsidian-muted: 220 10% 78%;
+  /* Seções de contraste em Azul-Marinho Noturno */
+  --obsidian: 215 60% 8%; /* #08111E */
+  --obsidian-surface: 215 53% 14%; /* #102036 */
+  --obsidian-foreground: 0 0% 100%; /* #FFFFFF */
+  --obsidian-muted: 214 24% 82%; /* #C5D1DE */
 
   /* WhatsApp & Semântica */
   --whatsapp: 142 66% 32%;
   --whatsapp-foreground: 0 0% 100%;
-  --error: 0 72% 62%;
+  --error: 0 84% 72%;
 
-  /* Gradientes e sombras semânticas */
-  --gradient-gold: linear-gradient(135deg, hsl(46 72% 56%) 0%, hsl(43 60% 44%) 100%);
-  --gradient-obsidian: linear-gradient(160deg, hsl(220 20% 6%) 0%, hsl(220 18% 10%) 100%);
-  --gradient-canvas: radial-gradient(ellipse at 78% 10%, hsl(46 65% 52% / 0.09) 0%, transparent 52%),
-    linear-gradient(180deg, hsl(220 20% 4%) 0%, hsl(220 22% 3%) 100%);
+  /* Gradientes e sombras */
+  --gradient-gold: linear-gradient(135deg, #F0C76E 0%, #E0A83E 55%, #C99130 100%);
+  --gradient-obsidian: linear-gradient(160deg, #102036 0%, #08111E 100%);
+  --gradient-canvas: radial-gradient(ellipse at 80% 14%, rgba(218, 173, 86, 0.14) 0%, transparent 52%),
+    linear-gradient(180deg, #0E1C2F 0%, #12233B 50%, #0B1728 100%);
 
-  --shadow-subtle: 0 1px 2px hsl(0 0% 0% / 0.45), 0 12px 32px -10px hsl(0 0% 0% / 0.65);
-  --shadow-elevated: 0 8px 24px hsl(0 0% 0% / 0.6), 0 24px 48px -12px hsl(46 65% 52% / 0.14);
-  --shadow-gold-glow: 0 8px 28px -6px hsl(46 65% 52% / 0.35);
+  --shadow-subtle: 0 2px 6px rgba(4, 10, 20, 0.28), 0 12px 30px -10px rgba(4, 10, 20, 0.45);
+  --shadow-elevated: 0 12px 30px rgba(4, 10, 20, 0.45), 0 26px 54px -14px rgba(4, 10, 20, 0.65);
+  --shadow-gold-glow: 0 8px 28px -4px rgba(224, 168, 62, 0.44);
 }
 
 @layer base {
@@ -85,12 +87,12 @@
   }
 
   ::selection {
-    background-color: hsl(var(--secondary) / 0.32);
-    color: hsl(var(--foreground));
+    background-color: rgba(228, 175, 70, 0.32);
+    color: #FFFFFF;
   }
 
   *:focus-visible {
-    outline: 2px solid hsl(var(--secondary));
+    outline: 2px solid #E4AF46;
     outline-offset: 2px;
   }
 }
@@ -115,9 +117,9 @@
   box-shadow: var(--shadow-gold-glow);
 }
 
-/* Textura sutil editorial sobre fundo preto */
+/* Textura sutil editorial sobre fundo escuro */
 .grain-surface {
-  background-image: radial-gradient(hsl(46 65% 52% / 0.05) 1px, transparent 0);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
   background-size: 24px 24px;
 }
 

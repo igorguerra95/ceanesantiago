@@ -383,7 +383,7 @@ export function ArticlesSection() {
                 <button
                   type="button"
                   onClick={openNewArticleEditor}
-                  className="inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-gold-accent transition-all hover:brightness-105"
+                  className="inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold text-secondary-foreground shadow-gold-accent transition-all hover:brightness-105"
                 >
                   <Plus className="h-4 w-4" strokeWidth={1.75} />
                   <span>Novo artigo</span>
@@ -479,7 +479,7 @@ export function ArticlesSection() {
               <button
                 type="button"
                 onClick={openNewArticleEditor}
-                className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold text-primary-foreground"
+                className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold text-secondary-foreground"
               >
                 <Plus className="h-4 w-4" />
                 <span>Escrever primeiro artigo</span>
@@ -501,17 +501,25 @@ export function ArticlesSection() {
                     delay: Math.min(idx, 3) * 0.06,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`flex flex-col justify-between rounded-sm border bg-surface-elevated p-7 shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-editorial-hover sm:p-8 ${
+                  className={`flex flex-col justify-between rounded-sm border p-7 shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-editorial-hover sm:p-8 ${
                     isLead
                       ? 'border-secondary/40 bg-gradient-obsidian lg:col-span-12'
-                      : 'border-border lg:col-span-6'
+                      : 'border-border bg-surface-elevated lg:col-span-6'
                   }`}
                 >
                   <div>
                     {/* Metadados sem cápsulas (Zero-Pill) */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                        <span className="font-bold text-gold-text">
+                      <div
+                        className={`flex flex-wrap items-center gap-2 text-xs ${
+                          isLead ? 'text-obsidian-muted' : 'text-muted-foreground'
+                        }`}
+                      >
+                        <span
+                          className={`font-bold ${
+                            isLead ? 'text-gold-soft' : 'text-gold-text'
+                          }`}
+                        >
                           {article.category}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -523,7 +531,11 @@ export function ArticlesSection() {
                         {!article.published && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="font-bold text-secondary">
+                            <span
+                              className={`font-bold ${
+                                isLead ? 'text-gold-soft' : 'text-gold-text'
+                              }`}
+                            >
                               Rascunho privado
                             </span>
                           </>
@@ -536,7 +548,11 @@ export function ArticlesSection() {
                             type="button"
                             onClick={() => openEditArticleEditor(article)}
                             aria-label={`Editar artigo ${article.title}`}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-border px-3 text-xs text-foreground transition-colors hover:border-secondary hover:text-gold-text"
+                            className={`inline-flex h-9 items-center gap-1.5 rounded-sm border px-3 text-xs transition-colors ${
+                              isLead
+                                ? 'border-secondary/35 text-obsidian-foreground hover:border-secondary hover:text-gold-soft'
+                                : 'border-border text-foreground hover:border-secondary hover:text-gold-text'
+                            }`}
                           >
                             <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
                             <span>Editar</span>
@@ -547,14 +563,18 @@ export function ArticlesSection() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteArticle(article.id)}
-                                className="inline-flex h-9 items-center rounded-sm bg-error px-3 text-xs font-bold text-whatsapp-foreground"
+                                className="inline-flex h-9 items-center rounded-sm bg-red-700 px-3 text-xs font-bold text-white transition-colors hover:bg-red-600"
                               >
                                 Confirmar
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
-                                className="inline-flex h-9 items-center rounded-sm border border-border px-2.5 text-xs text-muted-foreground"
+                                className={`inline-flex h-9 items-center rounded-sm border px-2.5 text-xs ${
+                                  isLead
+                                    ? 'border-secondary/35 text-obsidian-muted'
+                                    : 'border-border text-muted-foreground'
+                                }`}
                               >
                                 Cancelar
                               </button>
@@ -564,7 +584,11 @@ export function ArticlesSection() {
                               type="button"
                               onClick={() => setConfirmDeleteId(article.id)}
                               aria-label={`Excluir artigo ${article.title}`}
-                              className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-border px-3 text-xs text-muted-foreground transition-colors hover:border-error hover:text-error"
+                              className={`inline-flex h-9 items-center gap-1.5 rounded-sm border px-3 text-xs transition-colors ${
+                                isLead
+                                  ? 'border-secondary/35 text-obsidian-muted hover:border-red-300 hover:text-red-200'
+                                  : 'border-border text-muted-foreground hover:border-error hover:text-error'
+                              }`}
                             >
                               <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                               <span>Excluir</span>
@@ -575,26 +599,44 @@ export function ArticlesSection() {
                     </div>
 
                     <h3
-                      className={`mt-4 font-display leading-tight font-medium text-foreground ${
-                        isLead ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'
+                      className={`mt-4 font-display leading-tight font-medium ${
+                        isLead
+                          ? 'text-3xl text-obsidian-foreground sm:text-4xl'
+                          : 'text-2xl text-foreground sm:text-3xl'
                       }`}
                     >
                       {article.title}
                     </h3>
 
-                    <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    <p
+                      className={`mt-4 max-w-3xl text-sm leading-relaxed sm:text-base ${
+                        isLead ? 'text-obsidian-muted' : 'text-muted-foreground'
+                      }`}
+                    >
                       {article.summary}
                     </p>
                   </div>
 
-                  <div className="mt-7 flex items-center justify-between border-t border-border pt-5">
-                    <span className="font-display text-sm italic text-muted-foreground">
+                  <div
+                    className={`mt-7 flex items-center justify-between border-t pt-5 ${
+                      isLead ? 'border-secondary/25' : 'border-border'
+                    }`}
+                  >
+                    <span
+                      className={`font-display text-sm italic ${
+                        isLead ? 'text-obsidian-muted' : 'text-muted-foreground'
+                      }`}
+                    >
                       Por Ceane Santiago, Terapeuta
                     </span>
                     <button
                       type="button"
                       onClick={() => setReadingArticle(article)}
-                      className="inline-flex min-h-[42px] whitespace-nowrap shrink-0 items-center gap-2 text-sm font-bold text-gold-text transition-colors hover:text-foreground"
+                      className={`inline-flex min-h-[42px] whitespace-nowrap shrink-0 items-center gap-2 text-sm font-bold transition-colors ${
+                        isLead
+                          ? 'text-gold-soft hover:text-obsidian-foreground'
+                          : 'text-gold-text hover:text-primary'
+                      }`}
                     >
                       <span>Ler artigo completo</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
@@ -687,7 +729,7 @@ export function ArticlesSection() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-gold-accent"
+                        className="inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold text-secondary-foreground shadow-gold-accent"
                       >
                         <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
                         <span>Conversar com a Ceane</span>
@@ -821,7 +863,7 @@ export function ArticlesSection() {
                       <button
                         type="submit"
                         disabled={authBusy}
-                        className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold text-primary-foreground shadow-gold-accent transition-all hover:brightness-105 disabled:opacity-60"
+                        className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold text-secondary-foreground shadow-gold-accent transition-all hover:brightness-105 disabled:opacity-60"
                       >
                         <Lock className="h-4 w-4" />
                         <span>
@@ -1003,7 +1045,7 @@ export function ArticlesSection() {
                       <button
                         type="submit"
                         disabled={editorBusy}
-                        className="min-h-[44px] rounded-sm bg-gradient-gold px-6 py-2 text-sm font-bold text-primary-foreground shadow-gold-accent hover:brightness-105 disabled:opacity-60"
+                        className="min-h-[44px] rounded-sm bg-gradient-gold px-6 py-2 text-sm font-bold text-secondary-foreground shadow-gold-accent hover:brightness-105 disabled:opacity-60"
                       >
                         {editorBusy
                           ? 'Salvando...'

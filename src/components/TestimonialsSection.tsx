@@ -46,7 +46,7 @@ export function TestimonialsSection() {
       {/* 8. Depoimento */}
       <section
         id="depoimentos"
-        className="border-b border-border bg-gradient-obsidian py-16 sm:py-24 lg:py-28"
+        className="border-b border-border bg-gradient-obsidian py-16 text-obsidian-foreground sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
@@ -59,33 +59,33 @@ export function TestimonialsSection() {
               className="space-y-8 lg:col-span-6"
             >
               <div>
-                <p className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm">
+                <p className="text-xs font-bold tracking-[0.04em] text-gold-soft sm:text-sm">
                   07. Depoimentos reais
                 </p>
-                <h2 className="mt-3 font-display text-4xl leading-[1.06] font-medium text-foreground sm:text-5xl">
+                <h2 className="mt-3 font-display text-4xl leading-[1.06] font-medium text-obsidian-foreground sm:text-5xl">
                   O que dizem as pessoas que deram esse passo
                 </h2>
               </div>
 
-              <div className="space-y-6 divide-y divide-border">
+              <div className="space-y-6 divide-y divide-secondary/25">
                 {FEATURED_TESTIMONIAL_QUOTES.map((quote, idx) => (
                   <blockquote
                     key={quote}
                     className={idx > 0 ? 'pt-6' : ''}
                   >
                     <Quote
-                      className="mb-3 h-5 w-5 text-secondary/80"
+                      className="mb-3 h-5 w-5 text-secondary"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
-                    <p className="font-display text-xl leading-snug italic text-foreground sm:text-2xl">
+                    <p className="font-display text-xl leading-snug italic text-obsidian-foreground sm:text-2xl">
                       {quote}
                     </p>
                   </blockquote>
                 ))}
               </div>
 
-              <p className="border-t border-border pt-5 text-sm text-muted-foreground">
+              <p className="border-t border-secondary/25 pt-5 text-sm text-obsidian-muted">
                 Paciente, depoimento compartilhado com autorização
               </p>
             </motion.div>
@@ -98,24 +98,24 @@ export function TestimonialsSection() {
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6"
             >
-              <div className="rounded-sm border border-secondary/35 bg-surface-elevated p-5 shadow-editorial sm:p-6">
+              <div className="rounded-sm border border-secondary/35 bg-obsidian-surface p-5 shadow-editorial sm:p-6">
                 <div className="mb-4 flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold text-gold-text">
+                    <p className="text-xs font-bold text-gold-soft">
                       Mensagens enviadas por pacientes
                     </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
+                    <p className="mt-0.5 text-xs text-obsidian-muted">
                       {activeSlide.caption}
                     </p>
                   </div>
 
-                  <span className="font-sans text-xs tabular-nums text-muted-foreground">
+                  <span className="font-sans text-xs tabular-nums text-obsidian-muted">
                     0{activeIndex + 1} / 0{totalSlides}
                   </span>
                 </div>
 
                 {/* Quadro principal do carrossel */}
-                <div className="relative overflow-hidden rounded-sm border border-border bg-surface">
+                <div className="relative overflow-hidden rounded-sm border border-secondary/25 bg-obsidian">
                   <button
                     type="button"
                     onClick={() => setLightboxOpen(true)}
@@ -136,7 +136,7 @@ export function TestimonialsSection() {
                       />
                     </AnimatePresence>
 
-                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm border border-secondary/40 bg-obsidian/90 px-2.5 py-1.5 text-xs text-foreground opacity-90 transition-opacity group-hover:opacity-100">
+                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm border border-secondary/50 bg-obsidian/90 px-2.5 py-1.5 text-xs text-obsidian-foreground opacity-95 transition-opacity group-hover:opacity-100">
                       <Expand className="h-3.5 w-3.5 text-secondary" />
                       <span>Ampliar leitura</span>
                     </span>
@@ -150,7 +150,7 @@ export function TestimonialsSection() {
                       type="button"
                       onClick={handlePrev}
                       aria-label="Depoimento anterior"
-                      className="flex h-11 w-11 items-center justify-center rounded-sm border border-border bg-surface text-foreground transition-colors hover:border-secondary hover:text-gold-text"
+                      className="flex h-11 w-11 items-center justify-center rounded-sm border border-secondary/35 bg-obsidian text-obsidian-foreground transition-colors hover:border-secondary hover:text-gold-soft"
                     >
                       <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
                     </button>
@@ -158,7 +158,7 @@ export function TestimonialsSection() {
                       type="button"
                       onClick={handleNext}
                       aria-label="Próximo depoimento"
-                      className="flex h-11 w-11 items-center justify-center rounded-sm border border-border bg-surface text-foreground transition-colors hover:border-secondary hover:text-gold-text"
+                      className="flex h-11 w-11 items-center justify-center rounded-sm border border-secondary/35 bg-obsidian text-obsidian-foreground transition-colors hover:border-secondary hover:text-gold-soft"
                     >
                       <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
                     </button>
@@ -181,7 +181,7 @@ export function TestimonialsSection() {
                         className={`h-2.5 rounded-full transition-all ${
                           idx === activeIndex
                             ? 'w-7 bg-secondary'
-                            : 'w-2.5 bg-border hover:bg-muted-foreground'
+                            : 'w-2.5 bg-obsidian-muted/35 hover:bg-obsidian-muted'
                         }`}
                       />
                     ))}
@@ -210,7 +210,7 @@ export function TestimonialsSection() {
               <p className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm">
                 08. Para quem é
               </p>
-              <h2 className="mt-3 font-display text-4xl leading-[1.06] font-medium text-foreground sm:text-5xl">
+              <h2 className="mt-3 font-display text-4xl leading-[1.06] font-medium text-primary sm:text-5xl">
                 Esse espaço é para você se...
               </h2>
               <p className="mt-6 font-display text-2xl leading-snug italic text-gold-text sm:text-3xl">
@@ -263,17 +263,17 @@ export function TestimonialsSection() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="relative z-10 flex max-h-[90vh] max-w-2xl flex-col items-center rounded-sm border border-secondary/40 bg-surface-elevated p-4 shadow-editorial-hover"
+              className="relative z-10 flex max-h-[90vh] max-w-2xl flex-col items-center rounded-sm border border-secondary/40 bg-obsidian-surface p-4 text-obsidian-foreground shadow-editorial-hover"
             >
               <div className="mb-3 flex w-full items-center justify-between gap-4">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs text-obsidian-muted">
                   {activeSlide.caption} · 0{activeIndex + 1} / 0{totalSlides}
                 </span>
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(false)}
                   aria-label="Fechar visualização ampliada"
-                  className="flex h-10 w-10 items-center justify-center rounded-sm border border-border text-foreground hover:border-secondary"
+                  className="flex h-10 w-10 items-center justify-center rounded-sm border border-secondary/35 text-obsidian-foreground hover:border-secondary"
                 >
                   <X className="h-5 w-5" strokeWidth={1.5} />
                 </button>

@@ -63,9 +63,12 @@ export function Hero() {
 
               <motion.h1
                 variants={heroItemVariants}
-                className="mt-5 font-display text-[clamp(2.85rem,5.2vw,5.25rem)] leading-[0.98] font-medium tracking-[-0.03em] text-foreground"
+                className="mt-5 font-display text-[clamp(2.85rem,5.2vw,5.25rem)] leading-[0.98] font-medium tracking-[-0.03em] text-primary"
               >
-                Você dá conta de tudo. Mas quem cuida de você?
+                Você dá conta de tudo.{' '}
+                <span className="italic text-gold-text">
+                  Mas quem cuida de você?
+                </span>
               </motion.h1>
 
               <motion.p
@@ -84,7 +87,7 @@ export function Hero() {
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-3 rounded-sm bg-gradient-gold px-7 py-3.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+                    className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-3 rounded-sm bg-gradient-gold px-7 py-3.5 text-sm font-bold tracking-wide text-secondary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
                   >
                     <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
                     <span>Quero conversar com a Ceane</span>

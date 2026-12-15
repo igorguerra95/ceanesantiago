@@ -96,7 +96,7 @@ export function Navbar() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
+              className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold tracking-wide text-secondary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
               <span>Quero conversar com a Ceane</span>
@@ -145,13 +145,23 @@ export function Navbar() {
             <p className="font-bold text-foreground">{CONTACT_INFO.fullTitle}</p>
             <p>{CONTACT_INFO.credentialShort}</p>
             <p className="tabular-nums">{CONTACT_INFO.whatsappDisplay}</p>
+            <p>
+              <a
+                href={CONTACT_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold-text underline-offset-4 hover:underline"
+              >
+                {CONTACT_INFO.instagramHandle}
+              </a>
+            </p>
           </div>
           <a
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex min-h-[48px] w-full touch-manipulation items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all hover:brightness-105"
+            className="flex min-h-[48px] w-full touch-manipulation items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-secondary-foreground shadow-gold-accent transition-all hover:brightness-105"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
             <span>Quero conversar com a Ceane</span>
