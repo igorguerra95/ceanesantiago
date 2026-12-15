@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-surface: hsl(var(--surface));
+  --color-surface-elevated: hsl(var(--surface-elevated));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-gold-text: hsl(var(--gold-text));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-obsidian: hsl(var(--obsidian));
+  --color-obsidian-surface: hsl(var(--obsidian-surface));
+  --color-obsidian-foreground: hsl(var(--obsidian-foreground));
+  --color-obsidian-muted: hsl(var(--obsidian-muted));
+  --color-whatsapp: hsl(var(--whatsapp));
+  --color-whatsapp-foreground: hsl(var(--whatsapp-foreground));
+  --color-error: hsl(var(--error));
+}
+
+:root {
+  /* 60% Neutro Alabastro Quente · 30% Superfícies Estruturais · 10% Dourado Premium & Preto Elegante */
+  --background: 42 24% 98%;
+  --foreground: 222 47% 11%; /* #0F172A */
+  --surface: 40 18% 95%;
+  --surface-elevated: 42 30% 99%;
+  --primary: 222 47% 11%; /* #0F172A */
+  --primary-foreground: 42 24% 98%;
+  --secondary: 46 65% 52%; /* #D4AF37 */
+  --secondary-foreground: 222 47% 11%;
+  --gold-text: 43 58% 34%; /* Contraste WCAG AA em fundos claros */
+  --muted: 220 14% 91%;
+  --muted-foreground: 218 22% 35%;
+  --border: 222 18% 87%;
+
+  /* Superfícies escuras (#0F172A) */
+  --obsidian: 222 47% 11%; /* #0F172A */
+  --obsidian-surface: 222 40% 15%;
+  --obsidian-foreground: 42 24% 97%;
+  --obsidian-muted: 216 18% 72%;
+
+  /* WhatsApp & Semântica */
+  --whatsapp: 142 66% 32%;
+  --whatsapp-foreground: 0 0% 100%;
+  --error: 0 72% 44%;
+
+  /* Gradientes e sombras semânticas */
+  --gradient-gold: linear-gradient(135deg, hsl(46 65% 52%) 0%, hsl(43 58% 42%) 100%);
+  --gradient-obsidian: linear-gradient(160deg, hsl(222 47% 11%) 0%, hsl(222 42% 16%) 100%);
+  --gradient-canvas: radial-gradient(ellipse at 78% 12%, hsl(46 65% 52% / 0.08) 0%, transparent 55%),
+    linear-gradient(180deg, hsl(42 24% 98%) 0%, hsl(40 18% 96%) 100%);
+
+  --shadow-subtle: 0 1px 2px hsl(222 47% 11% / 0.04), 0 8px 24px -8px hsl(222 47% 11% / 0.06);
+  --shadow-elevated: 0 4px 12px hsl(222 47% 11% / 0.06), 0 20px 44px -12px hsl(222 47% 11% / 0.12);
+  --shadow-gold-glow: 0 8px 28px -6px hsl(46 65% 52% / 0.35);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--gradient-canvas);
+    color: hsl(var(--foreground));
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: hsl(var(--secondary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  *:focus-visible {
+    outline: 2px solid hsl(var(--secondary));
+    outline-offset: 2px;
+  }
+}
+
+.bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+
+.bg-gradient-obsidian {
+  background-image: var(--gradient-obsidian);
+}
+
+.shadow-editorial {
+  box-shadow: var(--shadow-subtle);
+}
+
+.shadow-editorial-hover {
+  box-shadow: var(--shadow-elevated);
+}
+
+.shadow-gold-accent {
+  box-shadow: var(--shadow-gold-glow);
+}
+
+/* Textura sutil de papel editorial */
+.grain-surface {
+  background-image: radial-gradient(hsl(222 47% 11% / 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.75rem;
+  line-height: 0.85;
+  font-weight: 600;
+  float: left;
+  margin-right: 0.75rem;
+  margin-top: 0.2rem;
+  color: hsl(var(--gold-text));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

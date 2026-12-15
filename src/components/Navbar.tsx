@@ -1,0 +1,137 @@
+import React, { useState } from 'react';
+import { Menu, ArrowUpRight } from 'lucide-react';
+import { CONTACT_INFO } from '@/src/data/therapyData';
+import { Sheet } from '@/src/components/ui/Primitives';
+
+interface NavbarProps {
+  onContactClick: (areaId?: string) => void;
+}
+
+const NAV_LINKS = [
+  { label: 'Início', href: '#inicio' },
+  { label: 'Áreas', href: '#areas' },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Dúvidas', href: '#faq' },
+  { label: 'Contato', href: '#contato' },
+];
+
+export function Navbar({ onContactClick }: NavbarProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (href: string) => {
+    setMobileMenuOpen(false);
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-20 lg:px-10">
+        {/* Zona 1: Marca (texto único, sem subtítulos ou badges acoplados) */}
+        <a
+          href="#inicio"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('#inicio');
+          }}
+          className="whitespace-nowrap shrink-0 font-display text-2xl font-semibold tracking-tight text-foreground transition-colors hover:text-gold-text md:text-[1.75rem]"
+        >
+          {CONTACT_INFO.brandName}
+        </a>
+
+        {/* Zona 2: Links de navegação concisos em linha única */}
+        <nav
+          aria-label="Navegação principal"
+          className="hidden items-center gap-7 md:flex lg:gap-9"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(link.href);
+              }}
+              className="group relative whitespace-nowrap shrink-0 py-1 text-sm font-normal tracking-wide text-muted-foreground transition-colors duration-200 hover:text-foreground"
+            >
+              {link.label}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-secondary transition-transform duration-200 group-hover:scale-x-100"
+              />
+            </a>
+          ))}
+        </nav>
+
+        {/* Zona 3: Ação principal única + Gatilho drawer mobile */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => onContactClick()}
+            className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-normal tracking-wide text-primary-foreground transition-all duration-200 hover:bg-obsidian-surface hover:shadow-editorial md:inline-flex"
+          >
+            <span>Entrar em contato</span>
+            <ArrowUpRight className="h-4 w-4 text-secondary" strokeWidth={1.5} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Abrir menu de navegação"
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border text-foreground transition-colors hover:bg-surface md:hidden"
+          >
+            <Menu className="h-5 w-5" strokeWidth={1.5} />
+          </button>
+        </div>
+      </div>
+
+      {/* Menu Mobile com Sheet / Drawer */}
+      <Sheet
+        open={mobileMenuOpen}
+        onOpenChange={setMobileMenuOpen}
+        title={CONTACT_INFO.brandName}
+      >
+        <nav aria-label="Menu móvel" className="flex flex-col gap-1">
+          {NAV_LINKS.map((link, index) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(link.href);
+              }}
+              className="flex min-h-[48px] items-center justify-between border-b border-border/70 py-3 font-display text-2xl font-medium text-foreground transition-colors hover:text-gold-text"
+            >
+              <span>{link.label}</span>
+              <span className="font-sans text-xs tabular-nums text-muted-foreground">
+                0{index + 1}
+              </span>
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-8 space-y-4 border-t border-border pt-6">
+          <div className="space-y-1 text-sm text-muted-foreground">
+            <p className="font-bold text-foreground">{CONTACT_INFO.fullTitle}</p>
+            <p>{CONTACT_INFO.address}</p>
+            <p className="tabular-nums">{CONTACT_INFO.phoneDisplay}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onContactClick();
+            }}
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-normal tracking-wide text-primary-foreground transition-colors hover:bg-obsidian-surface"
+          >
+            <span>Entrar em contato</span>
+            <ArrowUpRight className="h-4 w-4 text-secondary" strokeWidth={1.5} />
+          </button>
+        </div>
+      </Sheet>
+    </header>
+  );
+}
