@@ -487,6 +487,13 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
+    const distIndex = path.resolve(distDir, 'index.html');
+    try {
+      await fs.access(distIndex);
+    } catch {
+      const { build: buildVite } = await import('vite');
+      await buildVite();
+    }
     app.use(
       express.static(distDir, {
         setHeaders: (res, filePath) => {
