@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  FileText,
   Lock,
   LogOut,
   MessageCircle,
@@ -25,9 +26,18 @@ export interface Article {
   readTime: string;
   summary: string;
   content: string;
+  authors?: string;
+  journal?: string;
+  pdfUrl?: string;
   published: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+function resolveAssetUrl(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url;
+  const base = import.meta.env.BASE_URL || './';
+  return `${base}${url.replace(/^\//, '')}`;
 }
 
 interface AuthStatusResponse {
@@ -374,8 +384,9 @@ export function ArticlesSection() {
 
           <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
             <p className="text-base leading-relaxed text-muted-foreground lg:text-right">
-              Textos escritos por Ceane Santiago sobre descanso sem culpa, limites
-              saudáveis e o cuidado de quem costuma segurar tudo.
+              Estudos científicos publicados sobre a Terapia de Reprocessamento
+              Generativo (TRG) e textos de Ceane Santiago sobre descanso, limites
+              e cuidado emocional.
             </p>
 
             {isCeaneAuthenticated ? (
@@ -608,6 +619,16 @@ export function ArticlesSection() {
                       {article.title}
                     </h3>
 
+                    {article.journal && (
+                      <p
+                        className={`mt-2 text-xs font-medium ${
+                          isLead ? 'text-gold-soft/90' : 'text-gold-text'
+                        }`}
+                      >
+                        {article.journal}
+                      </p>
+                    )}
+
                     <p
                       className={`mt-4 max-w-3xl text-sm leading-relaxed sm:text-base ${
                         isLead ? 'text-obsidian-muted' : 'text-muted-foreground'
@@ -618,29 +639,53 @@ export function ArticlesSection() {
                   </div>
 
                   <div
-                    className={`mt-7 flex items-center justify-between border-t pt-5 ${
+                    className={`mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-5 ${
                       isLead ? 'border-secondary/25' : 'border-border'
                     }`}
                   >
                     <span
-                      className={`font-display text-sm italic ${
+                      className={`max-w-md font-display text-sm italic ${
                         isLead ? 'text-obsidian-muted' : 'text-muted-foreground'
                       }`}
                     >
-                      Por Ceane Santiago, Terapeuta
+                      {article.authors
+                        ? article.authors
+                        : 'Por Ceane Santiago, Terapeuta'}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setReadingArticle(article)}
-                      className={`inline-flex min-h-[42px] whitespace-nowrap shrink-0 items-center gap-2 text-sm font-bold transition-colors ${
-                        isLead
-                          ? 'text-gold-soft hover:text-obsidian-foreground'
-                          : 'text-gold-text hover:text-primary'
-                      }`}
-                    >
-                      <span>Ler artigo completo</span>
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-                    </button>
+
+                    <div className="flex flex-wrap items-center gap-4">
+                      {article.pdfUrl && (
+                        <a
+                          href={resolveAssetUrl(article.pdfUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex min-h-[42px] whitespace-nowrap shrink-0 items-center gap-1.5 text-xs font-bold transition-colors ${
+                            isLead
+                              ? 'text-obsidian-muted hover:text-gold-soft'
+                              : 'text-muted-foreground hover:text-gold-text'
+                          }`}
+                        >
+                          <FileText className="h-4 w-4" strokeWidth={1.75} />
+                          <span>PDF original</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setReadingArticle(article)}
+                        className={`inline-flex min-h-[42px] whitespace-nowrap shrink-0 items-center gap-2 text-sm font-bold transition-colors ${
+                          isLead
+                            ? 'text-gold-soft hover:text-obsidian-foreground'
+                            : 'text-gold-text hover:text-primary'
+                        }`}
+                      >
+                        <span>
+                          {article.pdfUrl
+                            ? 'Ler resumo do estudo'
+                            : 'Ler artigo completo'}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                      </button>
+                    </div>
                   </div>
                 </motion.article>
               );
@@ -700,6 +745,20 @@ export function ArticlesSection() {
                     <h2 className="font-display text-3xl leading-tight font-medium text-foreground sm:text-4xl">
                       {readingArticle.title}
                     </h2>
+
+                    {(readingArticle.authors || readingArticle.journal) && (
+                      <div className="mt-3 space-y-1 text-xs leading-relaxed text-muted-foreground">
+                        {readingArticle.journal && (
+                          <p className="font-bold text-gold-text">
+                            {readingArticle.journal}
+                          </p>
+                        )}
+                        {readingArticle.authors && (
+                          <p>Autores: {readingArticle.authors}</p>
+                        )}
+                      </div>
+                    )}
+
                     <p className="mt-4 border-b border-border pb-6 text-base leading-relaxed text-muted-foreground">
                       {readingArticle.summary}
                     </p>
@@ -713,14 +772,33 @@ export function ArticlesSection() {
                         ))}
                     </div>
 
+                    {readingArticle.pdfUrl && (
+                      <div className="mt-7 rounded-sm border border-secondary/35 bg-surface-elevated p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
+                        <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                          Consulte o estudo científico completo publicado no periódico original.
+                        </p>
+                        <a
+                          href={resolveAssetUrl(readingArticle.pdfUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3 inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm border border-secondary bg-surface px-4 py-2 text-xs font-bold text-gold-text transition-colors hover:bg-secondary hover:text-secondary-foreground sm:mt-0"
+                        >
+                          <FileText className="h-4 w-4" strokeWidth={1.75} />
+                          <span>Abrir artigo completo em PDF</span>
+                          <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                        </a>
+                      </div>
+                    )}
+
                     <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
                       <div>
                         <p className="font-display text-xl italic text-gold-text">
-                          Ceane Santiago, Terapeuta
+                          Ceane Santiago, Terapeuta TRG
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Se este texto conversou com o que você vive hoje, vamos
-                          conversar.
+                          {readingArticle.pdfUrl
+                            ? 'Quer entender como a Terapia TRG pode ajudar você hoje?'
+                            : 'Se este texto conversou com o que você vive hoje, vamos conversar.'}
                         </p>
                       </div>
                       <a

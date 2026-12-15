@@ -11,6 +11,9 @@ interface Article {
   readTime: string;
   summary: string;
   content: string;
+  authors?: string;
+  journal?: string;
+  pdfUrl?: string;
   published: boolean;
   createdAt: string;
   updatedAt: string;
@@ -41,6 +44,59 @@ const SESSION_SECRET =
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
 
 const SEED_ARTICLES: Article[] = [
+  {
+    id: 'trg-depressao-grave-ansiedade-ideacao-suicida-mentalis-2026',
+    title:
+      'Terapia de Reprocessamento Generativo no Tratamento de Depressão Grave, Ansiedade e Ideação Suicida',
+    category: 'Artigos Científicos · TRG',
+    readTime: '8 min · Estudo de Caso',
+    authors: 'Lucimar Cruz Barbosa, Jair Soares dos Santos e Juliana Bezerra Lima-Verde',
+    journal: 'Mentalis, v. 1, n. 2, p. 45–76 (2026) · DOI: 10.65484/mentalis.v1.31',
+    pdfUrl: 'assets/aistudio/Documento_de_Igor_Gabriel_211df663.pdf',
+    summary:
+      'Estudo de caso clínico com acompanhamento pelas escalas DASS-21 e BDI-II demonstra remissão completa de sintomas graves de depressão, ansiedade, estresse e ideação suicida após 12 sessões de TRG ao longo de quatro semanas.',
+    content:
+      'Este estudo de caso clínico avaliou os efeitos da Terapia de Reprocessamento Generativo (TRG) em um paciente de 47 anos com histórico severo de traumas do desenvolvimento, incluindo violência física e verbal na infância e rejeição paterna. O quadro incluía dor crônica incapacitante na coluna, uso abusivo de álcool, jogos de azar, isolamento social e ideação suicida ativa.\n\nApós uma avaliação inicial de 2h30, o paciente passou por 12 sessões estruturadas de TRG distribuídas ao longo de quatro semanas, seguindo os protocolos desenvolvidos pelo Instituto Brasileiro de Formação de Terapeutas (IBFT) para o reprocessamento seguro das memórias traumáticas armazenadas no psiquismo.\n\nA evolução foi mensurada com os instrumentos padronizados DASS-21 e Inventário de Depressão de Beck (BDI-II). Antes do tratamento, os escores da DASS-21 registravam Depressão 34, Ansiedade 30 e Estresse 38 (faixa extremamente grave), enquanto o BDI-II alcançava 42 pontos. Ao término das 12 sessões, todas as subescalas da DASS-21 e o BDI-II caíram para zero.\n\nClinicamente, observou-se o desaparecimento da ideação suicida, recuperação da regulação emocional e retomada gradual dos vínculos familiares e sociais. O artigo completo está disponível para leitura em PDF no botão abaixo.',
+    published: true,
+    createdAt: '2026-12-15T10:00:00.000Z',
+    updatedAt: '2026-12-15T10:00:00.000Z',
+  },
+  {
+    id: 'trg-remissao-depressao-ansiedade-violencia-familiar-2025',
+    title:
+      'Efeitos Terapêuticos do Reprocessamento Generativo na Remissão da Depressão e da Ansiedade Oriundas de Violência Familiar',
+    category: 'Artigos Científicos · TRG',
+    readTime: '9 min · Estudo de Caso',
+    authors:
+      'Valdira Oliveira Rocha, Rubia Mara Kovel, Aline de Cássia Pereira Bueno, Jailma Soares dos Santos, Magali Vicente Nascimento, Maria de Lourdes Santos Albuquerque, Juliana Bezerra Lima-Verde e Jair Soares dos Santos',
+    journal:
+      'Mentalis, 2(3), p. 52–76 (2025) · CEP Plataforma Brasil Parecer nº 7.920.139',
+    pdfUrl: 'assets/aistudio/Documento_de_Igor_Gabriel__1__caef6e9c.pdf',
+    summary:
+      'Acompanhamento em três etapas (pré-tratamento, pós-alta e follow-up de 1 ano) comprova manutenção da remissão clínica após 26 sessões online de TRG em um caso marcado por violência familiar severa.',
+    content:
+      'Publicado na revista científica Mentalis e aprovado pelo Comitê de Ética em Pesquisa via Plataforma Brasil (Parecer nº 7.920.139 / CAAE 76710623.4.0000.5201), este estudo acompanhou o caso de uma mulher de 50 anos com histórico de violência doméstica severa na infância, pobreza extrema e viuvez precoce.\n\nA intervenção consistiu em 26 sessões online de Terapia de Reprocessamento Generativo (TRG), com duração de 1 hora e frequência de duas vezes por semana, percorrendo os cinco protocolos sequenciais do método: Cronológico, Somático, Temático, Futuro e Potencialização.\n\nNas avaliações psicométricas realizadas antes da terapia (T1), a escala DASS-21 apontou Depressão 28, Ansiedade 30 e Estresse 26, e o BDI-II marcou 26 pontos. Após a alta (T2), os índices caíram para Depressão 0, Ansiedade 4 e Estresse 4 na DASS-21, com BDI-II igual a 2, indicando remissão clínica completa.\n\nNo seguimento realizado após um ano (T3), os ganhos permaneceram estáveis: DASS-21 em Depressão 2, Ansiedade 4 e Estresse 14 (ligado ao início de uma nova carreira como advogada) e BDI-II em 8 pontos (ausência de sintomas depressivos). A íntegra do estudo pode ser acessada em PDF.',
+    published: true,
+    createdAt: '2026-12-15T09:00:00.000Z',
+    updatedAt: '2026-12-15T09:00:00.000Z',
+  },
+  {
+    id: 'trg-caso-depressao-ansiedade-generalizada-revsalus-2023',
+    title:
+      'Aplicação da Terapia de Reprocessamento Generativo (TRG) em um Caso de Depressão e Ansiedade Generalizada',
+    category: 'Artigos Científicos · TRG',
+    readTime: '8 min · Relato de Caso',
+    authors: 'Jair Soares dos Santos e Juliana Bezerra Lima-Verde',
+    journal: 'RevSALUS, Vol. 5, Nº 3 (2023) · DOI: 10.51126/revsalus.v5i3.652',
+    pdfUrl: 'assets/aistudio/Documento_de_Igor_Gabriel__2__faae639a.pdf',
+    summary:
+      'Relato de caso publicado na RevSALUS mostra redução de escores extremamente graves para zero na escala DASS-21 após 30 sessões semanais de TRG, com resultados preservados quase dois anos depois.',
+    content:
+      'Este relato de caso, publicado na revista científica RevSALUS por pesquisadores do Instituto Brasileiro de Formação de Terapeutas (IBFT), descreve o atendimento de um homem de 52 anos que havia passado por cerca de cinco anos de psicoterapia sem melhora expressiva e utilizava psicofármacos (paroxetina, citalopram e clonazepam) há quase uma década.\n\nO protocolo aplicado envolveu 30 sessões semanais de 1 hora de Terapia de Reprocessamento Generativo (TRG) ao longo de nove meses, contemplando os cinco módulos do método: Cronológico, Somático, Temático, Futuro e Potencialização.\n\nOs resultados obtidos pela escala DASS-21 mostraram passagem de níveis extremamente severos antes do início do processo (Depressão 42, Ansiedade 40 e Estresse 40) para escore zero (faixa normal) ao final do ciclo, acompanhada de melhora consistente nos indicadores qualitativos de qualidade de vida (escala de 0 a 6).\n\nO paciente apresentou remissão das crises de pânico e dos pensamentos suicidas, alcançou abstinência de álcool, passou por desmame medicamentoso gradual com acompanhamento médico em cerca de três meses e manteve os ganhos clínicos verificados quase dois anos após o término da terapia.',
+    published: true,
+    createdAt: '2026-12-15T08:00:00.000Z',
+    updatedAt: '2026-12-15T08:00:00.000Z',
+  },
   {
     id: 'quando-a-casa-silencia',
     title: 'Por que a cabeça não desliga justamente na hora de dormir',
@@ -230,6 +286,9 @@ function validateArticleBody(body: unknown): {
     readTime: string;
     summary: string;
     content: string;
+    authors?: string;
+    journal?: string;
+    pdfUrl?: string;
     published: boolean;
   };
 } {
@@ -242,6 +301,9 @@ function validateArticleBody(body: unknown): {
   const readTime = typeof input.readTime === 'string' ? input.readTime.trim() : '';
   const summary = typeof input.summary === 'string' ? input.summary.trim() : '';
   const content = typeof input.content === 'string' ? input.content.trim() : '';
+  const authors = typeof input.authors === 'string' ? input.authors.trim() : undefined;
+  const journal = typeof input.journal === 'string' ? input.journal.trim() : undefined;
+  const rawPdfUrl = typeof input.pdfUrl === 'string' ? input.pdfUrl.trim() : undefined;
   const published = typeof input.published === 'boolean' ? input.published : true;
 
   if (title.length < 4 || title.length > 160) {
@@ -257,6 +319,16 @@ function validateArticleBody(body: unknown): {
     return { valid: false, error: 'O conteúdo do artigo deve ter pelo menos 20 caracteres.' };
   }
 
+  let pdfUrl: string | undefined;
+  if (rawPdfUrl) {
+    const isSafeRelative = rawPdfUrl.startsWith('assets/') || rawPdfUrl.startsWith('/assets/');
+    const isSafeHttps = rawPdfUrl.startsWith('https://');
+    if (!isSafeRelative && !isSafeHttps) {
+      return { valid: false, error: 'URL de PDF inválida.' };
+    }
+    pdfUrl = rawPdfUrl;
+  }
+
   return {
     valid: true,
     data: {
@@ -265,6 +337,9 @@ function validateArticleBody(body: unknown): {
       readTime: readTime || '4 min de leitura',
       summary,
       content,
+      ...(authors ? { authors } : {}),
+      ...(journal ? { journal } : {}),
+      ...(pdfUrl ? { pdfUrl } : {}),
       published,
     },
   };

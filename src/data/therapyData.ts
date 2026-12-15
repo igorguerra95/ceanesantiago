@@ -70,6 +70,9 @@ export const CONTACT_INFO = {
   credentialShort: 'Terapeuta TRG · CITRG nº 20.447',
   credentialFull:
     'Terapeuta TRG com especialização em regulação emocional, registro no CITRG nº 20.447 (Conselho Internacional de Terapia de Reprocessamento Generativo).',
+  regionLabel: 'Belém e região · PA',
+  serviceCoverage:
+    'Belém, Ananindeua, Marituba, Benevides, Santa Bárbara e Castanhal',
 } as const;
 
 export function getWhatsAppUrl(customMessage?: string): string {
@@ -83,7 +86,7 @@ export const HERO_HIGHLIGHTS = [
   {
     value: 100,
     suffix: '%',
-    label: 'Atendimento online, de onde você estiver',
+    label: 'Atendimento online para Belém e região, sem trânsito',
   },
   {
     value: 50,
@@ -181,10 +184,10 @@ export const HOW_IT_WORKS_STEPS = [
 ] as const;
 
 export const TRUST_MARKERS = [
-  '100% online',
-  'Atendimento em português, para quem está no Brasil ou no exterior',
+  '100% online, sem deslocamento',
+  'Atendimento para Belém, Ananindeua, Marituba e região',
   'Sigilo total, ética profissional',
-  'Horários adaptados ao seu fuso',
+  'Horários flexíveis para sua rotina',
 ] as const;
 
 export const WHAT_CHANGES_ITEMS = [
@@ -227,10 +230,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Se você sente que está carregando mais do que consegue, já é motivo suficiente. Não existe um "nível certo" de cansaço para pedir ajuda. Na primeira conversa a gente entende o seu momento.',
   },
   {
-    id: 'moro-fora',
-    question: 'Moro fora do Brasil. Consigo fazer?',
+    id: 'belem-e-regiao',
+    question: 'Atende em Belém e região metropolitana?',
     answer:
-      'Sim. O atendimento é 100% online, em português, e os horários são combinados de acordo com o seu fuso.',
+      'Sim. O atendimento é 100% online para Belém, Ananindeua, Marituba, Benevides, Santa Bárbara, Castanhal e região, permitindo que você cuide de si no conforto de casa e sem perder tempo no trânsito — além de acolher também quem está em outras cidades.',
   },
   {
     id: 'por-onde-comecar',

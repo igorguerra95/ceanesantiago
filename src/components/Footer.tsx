@@ -76,7 +76,10 @@ export function Footer() {
               </a>
             </p>
             <p className="text-xs text-obsidian-muted">
-              Atendimento online em português · Brasil e exterior
+              {CONTACT_INFO.regionLabel} · Atendimento 100% online
+            </p>
+            <p className="text-xs text-obsidian-muted/80">
+              {CONTACT_INFO.serviceCoverage}
             </p>
           </div>
         </div>

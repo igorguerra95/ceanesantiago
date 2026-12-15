@@ -144,6 +144,7 @@ export function Navbar() {
           <div className="space-y-1 text-sm text-muted-foreground">
             <p className="font-bold text-foreground">{CONTACT_INFO.fullTitle}</p>
             <p>{CONTACT_INFO.credentialShort}</p>
+            <p>{CONTACT_INFO.regionLabel}</p>
             <p className="tabular-nums">{CONTACT_INFO.whatsappDisplay}</p>
             <p>
               <a

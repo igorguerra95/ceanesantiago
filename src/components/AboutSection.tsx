@@ -79,6 +79,9 @@ export function AboutSection() {
               <p className="mt-2 text-sm leading-relaxed text-foreground sm:text-base">
                 {CONTACT_INFO.credentialFull}
               </p>
+              <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
+                Atendimento online para {CONTACT_INFO.serviceCoverage}.
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-6">

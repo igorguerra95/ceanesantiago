@@ -30,7 +30,7 @@ export function FaqSection() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               Dar o primeiro passo pode despertar perguntas naturais sobre horários,
-              fuso, sigilo e formato das sessões. Se ainda ficar alguma dúvida, me
+              valores, sigilo e formato das sessões. Se ainda ficar alguma dúvida, me
               chame no WhatsApp.
             </p>
 

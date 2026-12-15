@@ -58,7 +58,7 @@ export function Hero() {
                 variants={heroItemVariants}
                 className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm"
               >
-                Terapia online para quem cuida de todo mundo
+                Terapia online em Belém e região · Para quem cuida de todo mundo
               </motion.p>
 
               <motion.h1
@@ -118,11 +118,11 @@ export function Hero() {
               variants={heroItemVariants}
               className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-6 text-xs text-muted-foreground sm:text-sm"
             >
-              <span>Atendimento em português</span>
+              <span>{CONTACT_INFO.regionLabel}</span>
               <span aria-hidden="true" className="text-secondary">
                 ·
               </span>
-              <span>Brasil e exterior</span>
+              <span>Atendimento 100% online</span>
               <span aria-hidden="true" className="text-secondary">
                 ·
               </span>
@@ -161,7 +161,7 @@ export function Hero() {
               </div>
               <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-display text-sm italic">
-                  Atendimento online em português, no seu fuso horário
+                  Atendimento online para Belém, Ananindeua, Marituba e região
                 </span>
                 <span className="tabular-nums">50 min</span>
               </figcaption>
