@@ -1,141 +1,217 @@
-import heroConsultorioImg from '@/src/assets/images/hero_consultorio_sereno_1797341332894.jpg';
-import ceaneRetratoImg from '@/src/assets/images/ceane_santiago_retrato_1797341332513.jpg';
-import areaDetalheImg from '@/src/assets/images/area_acolhimento_detalhe_1797341335779.jpg';
-import espacoLuzImg from '@/src/assets/images/espaco_terapeutico_luz_1797341334816.jpg';
+const base = import.meta.env.BASE_URL;
 
 export const IMAGES = {
-  heroConsultorio: heroConsultorioImg,
-  ceaneRetrato: ceaneRetratoImg,
-  areaDetalhe: areaDetalheImg,
-  espacoLuz: espacoLuzImg,
+  heroBlazer: `${base}assets/aistudio/IMG-20261215-WA0011_cce5ea10.jpg`,
+  emAtendimento: `${base}assets/aistudio/IMG-20261215-WA0009_033538e9.jpg`,
+  retratoOficial: `${base}assets/aistudio/IMG-20261215-WA0012_31486e26.jpg`,
 } as const;
+
+export const TESTIMONIAL_SCREENSHOTS = [
+  {
+    id: 'print-1',
+    src: `${base}assets/aistudio/IMG-20261215-WA0015_16d3998f.jpg`,
+    alt: 'Depoimento de paciente sobre cuidar de feridas antigas e enxergar a própria evolução na terapia com Ceane Santiago',
+    caption: 'Relato real via WhatsApp · Parte 1',
+  },
+  {
+    id: 'print-2',
+    src: `${base}assets/aistudio/IMG-20261215-WA0016_c897c425.jpg`,
+    alt: 'Depoimento de paciente agradecendo a Ceane Santiago e destacando o reencontro consigo mesma',
+    caption: 'Relato real via WhatsApp · Parte 2',
+  },
+  {
+    id: 'print-3',
+    src: `${base}assets/aistudio/IMG-20261215-WA0017_7335ade1.jpg`,
+    alt: 'Depoimento de paciente sobre aprender a se priorizar e entender que dar conta de tudo não significa estar bem',
+    caption: 'Relato real via WhatsApp · Parte 3',
+  },
+  {
+    id: 'print-4',
+    src: `${base}assets/aistudio/IMG-20261215-WA0018_5fb6641a.jpg`,
+    alt: 'Publicação de agradecimento de paciente para @ceanesantiago_terapeut sobre autoconhecimento e leveza',
+    caption: 'Depoimento público · Instagram',
+  },
+  {
+    id: 'print-5',
+    src: `${base}assets/aistudio/IMG-20261215-WA0019_5ca141f2.jpg`,
+    alt: 'Mensagem de paciente relatando compreender melhor seus sentimentos durante o processo terapêutico',
+    caption: 'Relato real via WhatsApp',
+  },
+  {
+    id: 'print-6',
+    src: `${base}assets/aistudio/IMG-20261215-WA0021_3ce4e745.jpg`,
+    alt: 'Mensagem de paciente contando sobre fortalecimento emocional e sentir que a própria presença basta',
+    caption: 'Relato real via WhatsApp',
+  },
+  {
+    id: 'print-7',
+    src: `${base}assets/aistudio/IMG-20261215-WA0022_0c5cc716.jpg`,
+    alt: 'Mensagem de paciente contando que já está dormindo melhor após a sessão de terapia',
+    caption: 'Relato real · Mensagem direta',
+  },
+  {
+    id: 'print-8',
+    src: `${base}assets/aistudio/IMG-20261215-WA0023_fbf08327.jpg`,
+    alt: 'Mensagem de paciente agradecendo o quanto a terapia fez bem',
+    caption: 'Relato real via WhatsApp',
+  },
+] as const;
 
 export const CONTACT_INFO = {
   brandName: 'Ceane Santiago',
-  fullTitle: 'Ceane Santiago - Terapeuta',
-  address: 'SEU ENDEREÇO AQUI',
-  phoneDisplay: '(00) 00000-0000',
-  phoneDigits: '5500000000000',
-  hours: 'Não informado',
-  crp: 'Psicóloga Clínica · Atendimento Presencial e Online',
+  fullTitle: 'Ceane Santiago, Terapeuta',
+  tagline: 'Como Voltar a Sentir Leveza, sem precisar ser forte o tempo todo',
+  whatsappDisplay: '+55 (94) 99181-0117',
+  whatsappDigits: '5594991810117',
+  whatsappDefaultMessage:
+    'Oi, Ceane! Vim pelo site e quero saber mais sobre a terapia.',
+  instagramHandle: '@ceanesantiago_terapeut',
+  instagramUrl: 'https://instagram.com/ceanesantiago_terapeut',
+  credentialShort: 'Terapeuta TRG · CITRG nº 20.447',
+  credentialFull:
+    'Terapeuta TRG com especialização em regulação emocional, registro no CITRG nº 20.447 (Conselho Internacional de Terapia de Reprocessamento Generativo).',
 } as const;
 
-export interface StatMetric {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  label: string;
+export function getWhatsAppUrl(customMessage?: string): string {
+  const message = customMessage || CONTACT_INFO.whatsappDefaultMessage;
+  return `https://wa.me/${CONTACT_INFO.whatsappDigits}?text=${encodeURIComponent(
+    message
+  )}`;
 }
 
-export const HERO_STATS: StatMetric[] = [
+export const HERO_HIGHLIGHTS = [
   {
-    value: 1800,
-    prefix: '+',
-    label: 'Sessões clínicas conduzidas com escuta individualizada',
-  },
-  {
-    value: 10,
-    suffix: ' anos',
-    label: 'Dedicação à psicologia clínica e vínculos humanos',
+    value: 100,
+    suffix: '%',
+    label: 'Atendimento online, de onde você estiver',
   },
   {
     value: 50,
     suffix: ' min',
-    label: 'Tempo reservado integralmente a cada encontro',
+    label: 'Tempo reservado para cada sessão por vídeo',
   },
   {
-    value: 100,
-    suffix: '%',
-    label: 'Sigilo profissional e acolhimento ético garantido',
+    value: 24,
+    suffix: 'h',
+    label: 'Retorno no WhatsApp para alinhar seu horário',
   },
-];
-
-export interface SpecialtyArea {
-  id: string;
-  number: string;
-  title: string;
-  modalityNote: string;
-  description: string;
-  outcomes: string[];
-  featured?: boolean;
-}
-
-export const SPECIALTY_AREAS: SpecialtyArea[] = [
   {
-    id: 'ansiedade',
+    value: 20447,
+    prefix: 'CITRG ',
+    label: 'Registro profissional e sigilo ético garantido',
+    rawLabel: 'CITRG nº 20.447',
+  },
+] as const;
+
+export const IDENTIFICATION_ITEMS = [
+  {
+    id: 'cabeca-trabalhando',
+    icon: 'moon',
+    text: 'Você deita, mas a cabeça continua trabalhando: a lista do dia seguinte, a conversa que não foi bem, o que pode dar errado.',
+  },
+  {
+    id: 'madrugada',
+    icon: 'heart',
+    text: 'Acorda de madrugada com o coração acelerado, sem saber direito por quê.',
+  },
+  {
+    id: 'culpa-descanso',
+    icon: 'clock',
+    text: 'Sente culpa quando descansa, como se estivesse devendo alguma coisa.',
+  },
+  {
+    id: 'dizer-nao',
+    icon: 'message',
+    text: 'Diz "sim" quando queria dizer "não", para não decepcionar ninguém.',
+  },
+  {
+    id: 'guardar-tudo',
+    icon: 'shield',
+    text: 'Guarda tudo para si e segue em frente como se nada estivesse acontecendo, porque aprendeu que não pode demonstrar fraqueza.',
+  },
+  {
+    id: 'tensao-corpo',
+    icon: 'activity',
+    text: 'Os ombros vivem tensos, a mandíbula travada, o estômago fecha antes de conversas difíceis.',
+  },
+  {
+    id: 'longe-de-casa',
+    icon: 'globe',
+    text: 'Está longe de casa, longe da família, e sente que precisa dar conta de tudo por conta própria.',
+  },
+  {
+    id: 'tempo-para-si',
+    icon: 'compass',
+    text: 'Já nem lembra a última vez que fez algo só por você, sem pressa e sem culpa.',
+  },
+] as const;
+
+export const COST_ITEMS = [
+  'no sono que já não descansa;',
+  'na paciência curta com quem você mais ama;',
+  'no corpo que começa a reclamar;',
+  'na sensação de viver no automático, cumprindo tarefas, sem sentir prazer em quase nada.',
+] as const;
+
+export const HOW_IT_WORKS_STEPS = [
+  {
     number: '01',
-    title: 'Ansiedade e Regulação Emocional',
-    modalityNote: 'Atendimento individual · Presencial e online',
+    title: 'Primeira conversa.',
     description:
-      'Para quem convive com pensamento acelerado, tensão constante, dificuldade para descansar ou sensação de sobrecarga. Trabalhamos na compreensão dos gatilhos e na construção de respostas emocionais mais tranquilas e seguras.',
-    outcomes: [
-      'Redução de crises de angústia e hipervigilância',
-      'Estratégias práticas para sono e foco cotidiano',
-      'Retomada gradual de autonomia nas decisões',
-    ],
-    featured: true,
+      'Você me chama no WhatsApp e me conta, do seu jeito, o que está vivendo. Sem formulário, sem pressa.',
   },
   {
-    id: 'depressao',
     number: '02',
-    title: 'Depressão e Reconstrução de Sentido',
-    modalityNote: 'Escuta sem julgamentos · Acolhimento contínuo',
+    title: 'Mapeamento emocional.',
     description:
-      'Quando o cansaço emocional, a perda de vitalidade ou o luto tornam os dias mais pesados. O espaço terapêutico respeita o seu ritmo atual enquanto abre caminhos possíveis para o cuidado consigo.',
-    outcomes: [
-      'Elaboração cuidadosa de perdas e fases difíceis',
-      'Reconstrução de rotina e vínculos de apoio',
-      'Fortalecimento da autoestima com gentileza',
-    ],
+      'Você faz o teste de mapeamento emocional e recebe uma devolutiva com um plano de ação personalizado. É o primeiro passo para entender o que você sente.',
   },
   {
-    id: 'casal',
     number: '03',
-    title: 'Terapia de Casal e Vínculos Afetivos',
-    modalityNote: 'Sessões conjuntas · Diálogo mediado',
+    title: 'Sessões online.',
     description:
-      'Um ambiente imparcial para casais que desejam romper ciclos de desgaste, melhorar a escuta mútua, atravessar mudanças importantes ou resgatar a confiança na relação.',
-    outcomes: [
-      'Comunicação mais clara e menos defensiva',
-      'Alinhamento de expectativas e acordos reais',
-      'Cuidado com a individualidade dentro da parceria',
-    ],
+      'Encontros por vídeo, em horário combinado e compatível com o seu fuso. Cada sessão dura 50 minutos.',
   },
   {
-    id: 'autoconhecimento',
     number: '04',
-    title: 'Autoconhecimento e Transições de Vida',
-    modalityNote: 'Desenvolvimento pessoal · Limites saudáveis',
+    title: 'Leveza no dia a dia.',
     description:
-      'Acompanhamento para momentos de mudança profissional, escolhas afetivas, estabelecimento de limites e busca por uma vida mais coerente com seus valores pessoais.',
-    outcomes: [
-      'Clareza sobre padrões repetitivos de comportamento',
-      'Posicionamento mais seguro nas relações e no trabalho',
-      'Equilíbrio entre responsabilidades e bem-estar',
-    ],
+      'A cada encontro, você leva para a vida prática pequenas mudanças que fazem diferença: dormir melhor, dizer "não" sem culpa, descansar sem se sentir devendo.',
   },
-];
+] as const;
 
-export const CLINICAL_PILLARS = [
-  {
-    number: '01',
-    title: 'Escuta sem pressa e sem rótulos',
-    description:
-      'Cada história é única. O consultório nasce como um território de respeito genuíno, longe de julgamentos ou fórmulas prontas.',
-  },
-  {
-    number: '02',
-    title: 'Rigor clínico e sensibilidade humana',
-    description:
-      'Integração entre psicologia baseada em evidências e olhar humanista, oferecendo clareza prática com profundidade emocional.',
-  },
-  {
-    number: '03',
-    title: 'Ritmo construído em conjunto',
-    description:
-      'O processo terapêutico acompanha a sua disponibilidade interna, estabelecendo metas realistas e sustentáveis a cada etapa.',
-  },
-];
+export const TRUST_MARKERS = [
+  '100% online',
+  'Atendimento em português, para quem está no Brasil ou no exterior',
+  'Sigilo total, ética profissional',
+  'Horários adaptados ao seu fuso',
+] as const;
+
+export const WHAT_CHANGES_ITEMS = [
+  'Deitar e conseguir desligar a cabeça.',
+  'Dizer "não" sem passar o dia inteiro carregando culpa.',
+  'Descansar sem achar que está devendo algo a alguém.',
+  'Pedir ajuda sem achar que é fraqueza.',
+  'Parar de carregar culpas que não são suas.',
+  'Ter paciência e presença com quem você ama, e não só o que sobra de você.',
+  'Voltar a se colocar na sua própria lista de prioridades.',
+] as const;
+
+export const FEATURED_TESTIMONIAL_QUOTES = [
+  '“A terapia me permitiu cuidar de feridas que, embora antigas, ainda sangravam porque nunca haviam sido verdadeiramente tratadas.”',
+  '“Hoje entendo que dar conta de tudo não significa estar bem. E que ser forte também é reconhecer quando precisamos de ajuda.”',
+  '“A terapia foi um divisor de águas na minha vida. Não apagou minha história, mas mudou a maneira como olho para ela.”',
+] as const;
+
+export const FOR_WHO_ITEMS = [
+  'vive no modo "eu resolvo" e não lembra a última vez que alguém cuidou de você;',
+  'sente que precisa ser forte o tempo todo, mesmo no seu limite;',
+  'carrega tudo calado, porque aprendeu que não pode falhar nem demonstrar o que sente;',
+  'mora longe da família e sente o peso de construir uma vida sem a sua rede de apoio por perto;',
+  'tem dificuldade de dizer "não" e de colocar limites;',
+  'se cobra perfeição em tudo: no trabalho, em casa, com os filhos, nas relações;',
+  'quer entender o que sente, e não só "aguentar mais um pouco".',
+] as const;
 
 export interface FaqItem {
   id: string;
@@ -145,39 +221,45 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'primeira-sessao',
-    question: 'Como funciona a primeira sessão com a Ceane Santiago?',
+    id: 'nunca-fiz-terapia',
+    question: 'Nunca fiz terapia. Como sei se é para mim?',
     answer:
-      'O primeiro encontro é uma conversa acolhedora e estruturada para que você possa compartilhar o que tem sentido, tirar dúvidas sobre o processo e alinhar horários. Não é necessário saber exatamente por onde começar — conduzimos esse diálogo juntas, no seu tempo.',
+      'Se você sente que está carregando mais do que consegue, já é motivo suficiente. Não existe um "nível certo" de cansaço para pedir ajuda. Na primeira conversa a gente entende o seu momento.',
   },
   {
-    id: 'online-presencial',
-    question: 'O atendimento online tem a mesma eficácia do presencial?',
+    id: 'moro-fora',
+    question: 'Moro fora do Brasil. Consigo fazer?',
     answer:
-      'Sim. A telepsicologia é regulamentada pelo Conselho Federal de Psicologia e oferece a mesma profundidade clínica, sigilo e qualidade de vínculo, com a praticidade de realizar a sessão de um ambiente reservado onde você se sinta confortável.',
+      'Sim. O atendimento é 100% online, em português, e os horários são combinados de acordo com o seu fuso.',
   },
   {
-    id: 'duracao-frequencia',
-    question: 'Qual é a duração e a frequência recomendada das sessões?',
+    id: 'por-onde-comecar',
+    question: 'Não sei nem por onde começar a falar.',
     answer:
-      'Cada sessão individual dura 50 minutos. No início do acompanhamento, recomenda-se a frequência semanal para construir continuidade e consistência no cuidado emocional, podendo ser ajustada conforme a sua evolução clínica.',
+      'Tudo bem. Você não precisa chegar com nada organizado. Começamos de onde você estiver, no seu tempo.',
+  },
+  {
+    id: 'rotina-corrida',
+    question: 'Tenho uma rotina muito corrida. Vou conseguir encaixar?',
+    answer:
+      'As sessões são online e com horário marcado, sem deslocamento. Muita gente percebe que esse é o primeiro horário da semana só para si.',
   },
   {
     id: 'sigilo',
-    question: 'Tudo o que eu compartilhar na terapia é sigiloso?',
+    question: 'Como funciona o sigilo?',
     answer:
-      'Integralmente. Todo o conteúdo tratado nas sessões presenciais ou online é protegido pelo sigilo ético previsto no Código de Ética Profissional do Psicólogo, garantindo confidencialidade absoluta.',
+      'Tudo o que você compartilha fica entre nós. O sigilo faz parte da ética do meu trabalho.',
   },
   {
-    id: 'casal-como-funciona',
-    question: 'Na terapia de casal, os dois precisam estar na mesma sala?',
+    id: 'valores-pagamento',
+    question: 'Quanto custa e como funciona o pagamento?',
     answer:
-      'No atendimento presencial, ambos participam juntos no consultório. No formato online, o casal pode se conectar do mesmo espaço ou de dispositivos diferentes, conforme a rotina de cada um.',
+      'Me chama no WhatsApp que eu te explico as opções de sessão avulsa e pacotes.',
   },
   {
-    id: 'como-agendar',
-    question: 'Como realizo o agendamento ou tiro dúvidas sobre valores?',
+    id: 'duracao-processo',
+    question: 'Quanto tempo dura o processo?',
     answer:
-      'Você pode preencher o formulário de agendamento online nesta página ou clicar no botão "Entrar em contato" para falar diretamente pelo WhatsApp. Responderemos com a disponibilidade de horários e orientações para a sua primeira consulta.',
+      'Cada pessoa tem o seu ritmo. Na primeira conversa a gente define um ponto de partida, e ao longo das sessões avaliamos o caminho.',
   },
 ];

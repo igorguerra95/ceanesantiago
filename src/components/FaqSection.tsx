@@ -1,13 +1,9 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Minus, Plus } from 'lucide-react';
-import { FAQ_ITEMS } from '@/src/data/therapyData';
+import { MessageCircle, Minus, Plus } from 'lucide-react';
+import { FAQ_ITEMS, getWhatsAppUrl } from '@/src/data/therapyData';
 
-interface FaqSectionProps {
-  onContactClick: (areaId?: string) => void;
-}
-
-export function FaqSection({ onContactClick }: FaqSectionProps) {
+export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
 
   const toggleItem = (id: string) => {
@@ -18,7 +14,7 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
     <section id="faq" className="border-b border-border py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Coluna esquerda: Título e convite */}
+          {/* 10. Perguntas frequentes */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -27,33 +23,31 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
             className="lg:col-span-5"
           >
             <p className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm">
-              03. Dúvidas Frequentes
+              09. Perguntas frequentes
             </p>
             <h2 className="mt-3 font-display text-4xl leading-[1.08] font-medium text-foreground sm:text-5xl">
-              Respostas claras antes do seu primeiro encontro
+              Dúvidas comuns antes de começar
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              Dar o primeiro passo para iniciar a psicoterapia pode despertar dúvidas
-              naturais. Reunimos aqui as perguntas mais comuns sobre o formato das
-              sessões, sigilo e agendamento.
+              Dar o primeiro passo pode despertar perguntas naturais sobre horários,
+              fuso, sigilo e formato das sessões. Se ainda ficar alguma dúvida, me
+              chame no WhatsApp.
             </p>
 
             <div className="mt-8 border-t border-border pt-7">
-              <p className="text-sm text-muted-foreground">
-                Prefere conversar diretamente sobre a sua necessidade?
-              </p>
-              <button
-                type="button"
-                onClick={() => onContactClick()}
-                className="mt-4 inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm border border-secondary/70 px-5 py-2.5 text-sm font-normal text-foreground transition-colors duration-200 hover:bg-secondary hover:text-secondary-foreground"
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm border border-secondary/70 px-5 py-2.5 text-sm font-normal text-foreground transition-colors duration-200 hover:bg-secondary hover:text-secondary-foreground"
               >
-                <span>Entrar em contato</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-              </button>
+                <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+                <span>Tirar dúvida no WhatsApp</span>
+              </a>
             </div>
           </motion.div>
 
-          {/* Coluna direita: Accordion acessível */}
+          {/* Accordion acessível com as 7 perguntas exatas */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}

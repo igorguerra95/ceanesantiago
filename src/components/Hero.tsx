@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowDownRight, CalendarCheck } from 'lucide-react';
-import { CONTACT_INFO, HERO_STATS, IMAGES } from '@/src/data/therapyData';
+import { ArrowDownRight, MessageCircle } from 'lucide-react';
+import {
+  CONTACT_INFO,
+  HERO_HIGHLIGHTS,
+  IMAGES,
+  getWhatsAppUrl,
+} from '@/src/data/therapyData';
 import { CountUp, EditorialImage } from '@/src/components/ui/Primitives';
-
-interface HeroProps {
-  onContactClick: (areaId?: string) => void;
-}
 
 const heroContainerVariants = {
   hidden: { opacity: 0 },
@@ -30,11 +31,11 @@ const heroItemVariants = {
   },
 };
 
-export function Hero({ onContactClick }: HeroProps) {
-  const scrollToAreas = () => {
-    const areasSection = document.getElementById('areas');
-    if (areasSection) {
-      areasSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+export function Hero() {
+  const scrollToIdentification = () => {
+    const section = document.getElementById('identificacao');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -44,7 +45,7 @@ export function Hero({ onContactClick }: HeroProps) {
       className="relative border-b border-border pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        {/* Composição editorial assimétrica em 12 colunas */}
+        {/* 1. Topo do site (primeira tela) */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             variants={heroContainerVariants}
@@ -57,70 +58,76 @@ export function Hero({ onContactClick }: HeroProps) {
                 variants={heroItemVariants}
                 className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm"
               >
-                {CONTACT_INFO.fullTitle} · Atendimento Presencial e Online
+                Terapia online para quem cuida de todo mundo
               </motion.p>
 
               <motion.h1
                 variants={heroItemVariants}
-                className="mt-5 font-display text-[clamp(3rem,5.4vw,5.5rem)] leading-[0.98] font-medium tracking-[-0.03em] text-foreground"
+                className="mt-5 font-display text-[clamp(2.85rem,5.2vw,5.25rem)] leading-[0.98] font-medium tracking-[-0.03em] text-foreground"
               >
-                Um espaço seguro para escutar o que pede cuidado.
+                Você dá conta de tudo. Mas quem cuida de você?
               </motion.h1>
 
               <motion.p
                 variants={heroItemVariants}
                 className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
               >
-                Psicoterapia acolhedora, ética e humana para ajudar você a atravessar
-                momentos de ansiedade, tristeza ou conflitos nos vínculos com mais
-                serenidade e clareza.
+                Para quem resolve, organiza, lembra de tudo e segura as pontas de
+                todo mundo, e mesmo assim deita à noite com a cabeça a mil e a
+                sensação de que nunca é suficiente. Aqui você pode, finalmente, baixar
+                a guarda.
               </motion.p>
 
-              <motion.div
-                variants={heroItemVariants}
-                className="mt-9 flex flex-wrap items-center gap-5"
-              >
-                <button
-                  type="button"
-                  onClick={() => onContactClick()}
-                  className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-3 rounded-sm bg-gradient-gold px-7 py-3.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
-                >
-                  <CalendarCheck className="h-4 w-4" strokeWidth={1.75} />
-                  <span>Entrar em contato</span>
-                </button>
+              <motion.div variants={heroItemVariants} className="mt-9 space-y-4">
+                <div className="flex flex-wrap items-center gap-5">
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-3 rounded-sm bg-gradient-gold px-7 py-3.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
+                  >
+                    <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+                    <span>Quero conversar com a Ceane</span>
+                  </a>
 
-                <button
-                  type="button"
-                  onClick={scrollToAreas}
-                  className="group inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 border-b border-border pb-1 text-sm font-normal text-foreground transition-colors duration-200 hover:border-secondary hover:text-gold-text"
-                >
-                  <span>Conhecer áreas de atuação</span>
-                  <ArrowDownRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                    strokeWidth={1.5}
-                  />
-                </button>
+                  <button
+                    type="button"
+                    onClick={scrollToIdentification}
+                    className="group inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 border-b border-border pb-1 text-sm font-normal text-foreground transition-colors duration-200 hover:border-secondary hover:text-gold-text"
+                  >
+                    <span>Talvez você se reconheça aqui</span>
+                    <ArrowDownRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </div>
+
+                <p className="max-w-lg text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  Atendimento online, de onde você estiver. Primeiro contato pelo
+                  WhatsApp, sem compromisso.
+                </p>
               </motion.div>
             </div>
 
-            {/* Nota de confiança editorial no rodapé da coluna esquerda */}
+            {/* Nota discreta de acolhimento no rodapé do bloco */}
             <motion.div
               variants={heroItemVariants}
-              className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-6 text-xs text-muted-foreground sm:text-sm"
+              className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-6 text-xs text-muted-foreground sm:text-sm"
             >
-              <span>Sigilo ético garantido</span>
+              <span>Atendimento em português</span>
               <span aria-hidden="true" className="text-secondary">
                 ·
               </span>
-              <span>Agendamento online facilitado</span>
+              <span>Brasil e exterior</span>
               <span aria-hidden="true" className="text-secondary">
                 ·
               </span>
-              <span>Escuta acolhedora e personalizada</span>
+              <span>{CONTACT_INFO.credentialShort}</span>
             </motion.div>
           </motion.div>
 
-          {/* Coluna direita: Retrato arquitetônico do consultório */}
+          {/* Foto principal: Ceane Santiago, terapeuta, sorrindo, de blazer */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -128,29 +135,30 @@ export function Hero({ onContactClick }: HeroProps) {
             className="lg:col-span-5"
           >
             <figure className="flex h-full flex-col">
-              <div className="relative flex-1 overflow-hidden rounded-sm border border-border bg-surface shadow-editorial">
+              <div className="relative flex-1 overflow-hidden rounded-sm border border-secondary/35 bg-surface shadow-editorial">
                 <EditorialImage
-                  src={IMAGES.heroConsultorio}
-                  alt="Consultório acolhedor de psicologia com poltrona clara, luz natural suave e detalhes em madeira e dourado"
-                  fallbackTitle="Consultório Ceane Santiago"
-                  aspectClassName="aspect-[3/4] lg:h-full lg:aspect-auto"
+                  src={IMAGES.heroBlazer}
+                  alt="Ceane Santiago, terapeuta, sorrindo, de blazer"
+                  fallbackTitle="Ceane Santiago, Terapeuta"
+                  aspectClassName="aspect-[4/3] lg:h-full lg:aspect-auto"
+                  imgClassName="object-[50%_20%]"
                   className="border-0"
                   priority
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian/55 via-obsidian/15 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian/80 via-obsidian/25 to-transparent"
                 />
                 <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between text-xs text-obsidian-foreground">
-                  <span className="font-display text-base italic tracking-wide">
-                    Paz, escuta e presença
+                  <span className="font-display text-lg italic tracking-wide">
+                    {CONTACT_INFO.fullTitle}
                   </span>
                   <span className="h-px w-10 bg-secondary" aria-hidden="true" />
                 </div>
               </div>
               <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
-                <span className="font-display italic text-sm">
-                  Ambiente pensado para acolhimento e confidencialidade
+                <span className="font-display text-sm italic">
+                  Atendimento online em português, no seu fuso horário
                 </span>
                 <span className="tabular-nums">50 min</span>
               </figcaption>
@@ -158,7 +166,7 @@ export function Hero({ onContactClick }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Faixa de métricas em linha completa abaixo do split */}
+        {/* Faixa de destaques objetivos */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -166,17 +174,21 @@ export function Hero({ onContactClick }: HeroProps) {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="mt-14 grid grid-cols-2 gap-6 border-t border-border pt-10 lg:mt-20 lg:grid-cols-4 lg:gap-10"
         >
-          {HERO_STATS.map((stat) => (
-            <div key={stat.label} className="space-y-2">
-              <p className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                <CountUp
-                  target={stat.value}
-                  prefix={stat.prefix}
-                  suffix={stat.suffix}
-                />
+          {HERO_HIGHLIGHTS.map((item) => (
+            <div key={item.label} className="space-y-2">
+              <p className="font-display text-3xl font-semibold tracking-tight text-gold-text sm:text-4xl">
+                {'rawLabel' in item && item.rawLabel ? (
+                  <span className="tabular-nums">{item.rawLabel}</span>
+                ) : (
+                  <CountUp
+                    target={item.value}
+                    prefix={'prefix' in item ? item.prefix : undefined}
+                    suffix={'suffix' in item ? item.suffix : undefined}
+                  />
+                )}
               </p>
-              <p className="max-w-[24ch] text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                {stat.label}
+              <p className="max-w-[26ch] text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {item.label}
               </p>
             </div>
           ))}

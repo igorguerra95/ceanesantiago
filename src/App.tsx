@@ -1,27 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from '@/src/components/Navbar';
 import { Hero } from '@/src/components/Hero';
-import { AreasSection } from '@/src/components/AreasSection';
+import { IdentificationAndCostSection } from '@/src/components/IdentificationAndCostSection';
+import { HowItWorksSection } from '@/src/components/HowItWorksSection';
 import { AboutSection } from '@/src/components/AboutSection';
+import { TestimonialsSection } from '@/src/components/TestimonialsSection';
 import { FaqSection } from '@/src/components/FaqSection';
 import { ContactSection } from '@/src/components/ContactSection';
 import { Footer } from '@/src/components/Footer';
 import { WhatsAppFloat } from '@/src/components/WhatsAppFloat';
 
 export default function App() {
-  const [selectedArea, setSelectedArea] = useState<string | undefined>(undefined);
-
-  const handleContactNavigation = (areaTitle?: string) => {
-    if (areaTitle) {
-      setSelectedArea(areaTitle);
-    }
-    const contactEl = document.getElementById('contato');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-background text-foreground">
@@ -32,14 +22,16 @@ export default function App() {
           Pular para o conteúdo principal
         </a>
 
-        <Navbar onContactClick={() => handleContactNavigation()} />
+        <Navbar />
 
         <main id="conteudo-principal">
-          <Hero onContactClick={() => handleContactNavigation()} />
-          <AreasSection onSelectArea={(area) => handleContactNavigation(area)} />
-          <AboutSection onContactClick={() => handleContactNavigation()} />
-          <FaqSection onContactClick={() => handleContactNavigation()} />
-          <ContactSection preselectedArea={selectedArea} />
+          <Hero />
+          <IdentificationAndCostSection />
+          <HowItWorksSection />
+          <AboutSection />
+          <TestimonialsSection />
+          <FaqSection />
+          <ContactSection />
         </main>
 
         <Footer />

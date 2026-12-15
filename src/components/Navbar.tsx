@@ -1,21 +1,27 @@
 import React, { useState } from 'react';
-import { Menu, ArrowUpRight } from 'lucide-react';
-import { CONTACT_INFO } from '@/src/data/therapyData';
+import { Menu, MessageCircle } from 'lucide-react';
+import { CONTACT_INFO, getWhatsAppUrl } from '@/src/data/therapyData';
 import { Sheet } from '@/src/components/ui/Primitives';
 
-interface NavbarProps {
-  onContactClick: (areaId?: string) => void;
-}
-
-const NAV_LINKS = [
+const HEADER_NAV_LINKS = [
   { label: 'Início', href: '#inicio' },
-  { label: 'Áreas', href: '#areas' },
+  { label: 'Identificação', href: '#identificacao' },
+  { label: 'Como funciona', href: '#como-funciona' },
   { label: 'Sobre', href: '#sobre' },
   { label: 'Dúvidas', href: '#faq' },
-  { label: 'Contato', href: '#contato' },
 ];
 
-export function Navbar({ onContactClick }: NavbarProps) {
+const DRAWER_NAV_LINKS = [
+  { label: 'Início', href: '#inicio' },
+  { label: 'Identificação', href: '#identificacao' },
+  { label: 'Como funciona', href: '#como-funciona' },
+  { label: 'Sobre a Ceane', href: '#sobre' },
+  { label: 'Depoimentos', href: '#depoimentos' },
+  { label: 'Para quem é', href: '#para-quem-e' },
+  { label: 'Dúvidas frequentes', href: '#faq' },
+];
+
+export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (href: string) => {
@@ -29,7 +35,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-20 lg:px-10">
-        {/* Zona 1: Marca (texto único, sem subtítulos ou badges acoplados) */}
+        {/* Zona 1: Marca em linha única */}
         <a
           href="#inicio"
           onClick={(e) => {
@@ -41,12 +47,12 @@ export function Navbar({ onContactClick }: NavbarProps) {
           {CONTACT_INFO.brandName}
         </a>
 
-        {/* Zona 2: Links de navegação concisos em linha única */}
+        {/* Zona 2: 5 links concisos em linha única */}
         <nav
           aria-label="Navegação principal"
           className="hidden items-center gap-7 md:flex lg:gap-9"
         >
-          {NAV_LINKS.map((link) => (
+          {HEADER_NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -67,14 +73,15 @@ export function Navbar({ onContactClick }: NavbarProps) {
 
         {/* Zona 3: Ação principal única + Gatilho drawer mobile */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => onContactClick()}
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
           >
-            <span>Entrar em contato</span>
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+            <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+            <span>Quero conversar com a Ceane</span>
+          </a>
 
           <button
             type="button"
@@ -95,7 +102,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
         title={CONTACT_INFO.brandName}
       >
         <nav aria-label="Menu móvel" className="flex flex-col gap-1">
-          {NAV_LINKS.map((link, index) => (
+          {DRAWER_NAV_LINKS.map((link, index) => (
             <a
               key={link.href}
               href={link.href}
@@ -116,20 +123,19 @@ export function Navbar({ onContactClick }: NavbarProps) {
         <div className="mt-8 space-y-4 border-t border-border pt-6">
           <div className="space-y-1 text-sm text-muted-foreground">
             <p className="font-bold text-foreground">{CONTACT_INFO.fullTitle}</p>
-            <p>{CONTACT_INFO.address}</p>
-            <p className="tabular-nums">{CONTACT_INFO.phoneDisplay}</p>
+            <p>{CONTACT_INFO.credentialShort}</p>
+            <p className="tabular-nums">{CONTACT_INFO.whatsappDisplay}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onContactClick();
-            }}
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all hover:brightness-105"
           >
-            <span>Entrar em contato</span>
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+            <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+            <span>Quero conversar com a Ceane</span>
+          </a>
         </div>
       </Sheet>
     </header>

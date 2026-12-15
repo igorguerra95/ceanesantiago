@@ -136,6 +136,7 @@ interface ImageFrameProps {
   alt: string;
   fallbackTitle: string;
   className?: string;
+  imgClassName?: string;
   aspectClassName?: string;
   priority?: boolean;
 }
@@ -145,6 +146,7 @@ export function EditorialImage({
   alt,
   fallbackTitle,
   className = '',
+  imgClassName = '',
   aspectClassName = 'aspect-[3/4]',
   priority = false,
 }: ImageFrameProps) {
@@ -160,7 +162,7 @@ export function EditorialImage({
             {fallbackTitle}
           </span>
           <span className="mt-2 text-xs text-obsidian-muted">
-            Ceane Santiago · Psicologia Clínica
+            Ceane Santiago, Terapeuta
           </span>
         </div>
       ) : (
@@ -171,7 +173,7 @@ export function EditorialImage({
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           onError={() => setHasError(true)}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.02] ${imgClassName}`}
         />
       )}
     </div>

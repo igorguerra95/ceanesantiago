@@ -1,37 +1,16 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
-import { CLINICAL_PILLARS, IMAGES } from '@/src/data/therapyData';
+import { MessageCircle } from 'lucide-react';
+import { CONTACT_INFO, IMAGES, getWhatsAppUrl } from '@/src/data/therapyData';
 import { EditorialImage } from '@/src/components/ui/Primitives';
 
-interface AboutSectionProps {
-  onContactClick: (areaId?: string) => void;
-}
-
-export function AboutSection({ onContactClick }: AboutSectionProps) {
+export function AboutSection() {
   return (
-    <section
-      id="sobre"
-      className="grain-surface border-b border-border py-16 sm:py-24 lg:py-28"
-    >
+    <section id="sobre" className="border-b border-border py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        {/* Cabeçalho da seção */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm">
-            02. Sobre e Abordagem Clínica
-          </p>
-          <h2 className="mt-3 max-w-3xl font-display text-4xl leading-[1.06] font-medium text-foreground sm:text-5xl lg:text-[3.5rem]">
-            Uma prática guiada pela delicadeza da escuta e pelo rigor clínico
-          </h2>
-        </motion.div>
-
-        {/* Grid editorial assimétrico: Retrato 5 colunas + Narrativa 7 colunas */}
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
+        {/* 7. Sobre a Ceane */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Retrato oficial com jaleco Terapeuta TRG · CITRG 20.447 */}
           <motion.figure
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -39,23 +18,25 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
-            <div className="overflow-hidden rounded-sm border border-border bg-surface shadow-editorial">
+            <div className="overflow-hidden rounded-sm border border-secondary/35 bg-surface shadow-editorial">
               <EditorialImage
-                src={IMAGES.ceaneRetrato}
-                alt="Retrato de Ceane Santiago, psicóloga clínica, sorrindo com serenidade no consultório"
-                fallbackTitle="Ceane Santiago"
+                src={IMAGES.retratoOficial}
+                alt="Ceane Santiago, Terapeuta TRG, registro CITRG 20.447"
+                fallbackTitle="Ceane Santiago, Terapeuta"
                 aspectClassName="aspect-[3/4]"
+                imgClassName="object-top"
                 className="border-0"
               />
             </div>
-            <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-display text-sm italic">
-                Ceane Santiago · Psicóloga Clínica
+            <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground sm:text-sm">
+              <span className="font-display italic">
+                {CONTACT_INFO.fullTitle}
               </span>
-              <span>Presencial e Online</span>
+              <span className="tabular-nums text-gold-text">CITRG nº 20.447</span>
             </figcaption>
           </motion.figure>
 
+          {/* Texto em primeira pessoa e assinatura */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -63,87 +44,65 @@ export function AboutSection({ onContactClick }: AboutSectionProps) {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-6 lg:col-span-7"
           >
-            <p className="drop-cap max-w-prose text-base leading-[1.8] text-foreground/90 sm:text-lg">
-              Acredito que procurar terapia é um gesto de coragem e cuidado consigo.
-              Ao longo de mais de uma década de escuta clínica, acompanhei pessoas
-              que chegavam exaustas por tentar sustentar tudo sozinhas e encontraram,
-              no vínculo terapêutico, um território seguro para reorganizar afetos,
-              escolhas e limites.
+            <p className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm">
+              06. Sobre a Ceane
             </p>
+            <h2 className="font-display text-4xl leading-[1.06] font-medium text-foreground sm:text-5xl lg:text-[3.4rem]">
+              Prazer, eu sou a Ceane Santiago
+            </h2>
 
-            <p className="max-w-prose text-base leading-[1.8] text-muted-foreground sm:text-lg">
-              Minha atuação integra fundamentos da psicologia clínica baseada em
-              evidências com uma perspectiva humanista centrada na singularidade de
-              cada paciente. Não trabalhamos com respostas padronizadas: investigamos
-              sua história, compreendemos como os sintomas se formaram e construímos
-              estratégias possíveis para o seu cotidiano.
-            </p>
+            <div className="space-y-5 pt-1 text-base leading-[1.85] text-muted-foreground sm:text-lg">
+              <p className="drop-cap text-foreground/95">
+                Sou terapeuta e acompanho pessoas que cuidam de todo mundo e, no
+                meio do caminho, esqueceram de cuidar de si.
+              </p>
 
-            <p className="max-w-prose text-base leading-[1.8] text-muted-foreground sm:text-lg">
-              Seja no consultório ou pela telepsicologia, meu compromisso permanece o
-              mesmo — oferecer presença genuína, sigilo absoluto e um ritmo de
-              caminhada que respeite quem você é hoje.
-            </p>
+              <p>
+                No meu consultório, ninguém precisa chegar com tudo resolvido, ser
+                forte ou ter as palavras certas. Você pode chegar no seu limite, com
+                a cabeça cheia, sem saber por onde começar. A gente começa exatamente
+                de onde você está.
+              </p>
 
-            {/* Pilares clínicos em grade editorial limpa */}
-            <div className="mt-10 grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-3">
-              {CLINICAL_PILLARS.map((pillar) => (
-                <div key={pillar.number} className="space-y-2">
-                  <span className="font-display text-2xl font-semibold tabular-nums text-gold-text">
-                    {pillar.number}
-                  </span>
-                  <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {pillar.description}
-                  </p>
-                </div>
-              ))}
+              <p>
+                Meu trabalho é te ajudar a entender o que está por trás desse peso e a
+                construir, no seu ritmo, uma vida com mais leveza, sem precisar ser
+                forte o tempo todo.
+              </p>
             </div>
 
-            <div className="pt-4">
-              <button
-                type="button"
-                onClick={() => onContactClick()}
+            {/* Formação e registro profissional */}
+            <div className="rounded-sm border border-border bg-surface-elevated p-6 shadow-editorial">
+              <p className="text-xs font-bold text-gold-text">
+                Formação e registro profissional
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground sm:text-base">
+                {CONTACT_INFO.credentialFull}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-6">
+              <div>
+                <p className="font-display text-3xl font-medium italic text-gold-text">
+                  {CONTACT_INFO.fullTitle}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {CONTACT_INFO.credentialShort}
+                </p>
+              </div>
+
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
               >
-                <span>Entrar em contato</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-              </button>
+                <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+                <span>Quero conversar com a Ceane</span>
+              </a>
             </div>
           </motion.div>
         </div>
-
-        {/* Faixa arquitetônica + Citação editorial com divisores hairline */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-16 grid grid-cols-1 items-center gap-8 border-t border-border pt-14 lg:mt-24 lg:grid-cols-12 lg:gap-12"
-        >
-          <div className="overflow-hidden rounded-sm border border-border shadow-editorial lg:col-span-7">
-            <EditorialImage
-              src={IMAGES.espacoLuz}
-              alt="Espaço terapêutico amplo com iluminação natural dourada, madeira e poltronas confortáveis"
-              fallbackTitle="Espaço de Acolhimento"
-              aspectClassName="aspect-[16/9]"
-              className="border-0"
-            />
-          </div>
-
-          <blockquote className="space-y-5 border-y border-border py-8 lg:col-span-5">
-            <p className="font-display text-2xl leading-snug italic text-foreground sm:text-3xl">
-              “Quando encontramos alguém capaz de escutar sem pressa nem julgamento,
-              o que antes parecia peso passa a ganhar palavra, contorno e direção.”
-            </p>
-            <footer className="flex items-center gap-3 text-xs font-bold tracking-wide text-gold-text">
-              <span className="h-px w-8 bg-secondary" aria-hidden="true" />
-              <span>Ceane Santiago · Psicologia Clínica</span>
-            </footer>
-          </blockquote>
-        </motion.div>
       </div>
     </section>
   );
