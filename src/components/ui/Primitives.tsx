@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useInView } from 'motion/react';
 import { X } from 'lucide-react';
 
@@ -65,6 +66,12 @@ interface SheetProps {
 }
 
 export function Sheet({ open, onOpenChange, title, children }: SheetProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
 
@@ -82,11 +89,13 @@ export function Sheet({ open, onOpenChange, title, children }: SheetProps) {
     };
   }, [open, onOpenChange]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-50 flex h-dvh w-screen justify-end"
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -97,7 +106,7 @@ export function Sheet({ open, onOpenChange, title, children }: SheetProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={() => onOpenChange(false)}
-            className="fixed inset-0 bg-obsidian/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-obsidian/75 backdrop-blur-xs"
             aria-hidden="true"
           />
 
@@ -106,9 +115,9 @@ export function Sheet({ open, onOpenChange, title, children }: SheetProps) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex h-full w-[min(86vw,360px)] flex-col border-l border-border bg-background px-6 py-6 shadow-editorial-hover"
+            className="relative z-10 flex h-dvh w-[min(86vw,360px)] flex-col border-l border-border bg-background px-6 py-6 shadow-editorial-hover"
           >
-            <div className="flex items-center justify-between border-b border-border pb-4">
+            <div className="flex shrink-0 items-center justify-between border-b border-border pb-4">
               <span className="font-display text-2xl font-semibold tracking-tight text-foreground">
                 {title}
               </span>
@@ -116,18 +125,19 @@ export function Sheet({ open, onOpenChange, title, children }: SheetProps) {
                 type="button"
                 onClick={() => onOpenChange(false)}
                 aria-label="Fechar menu de navegação"
-                className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-surface"
+                className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-surface"
               >
                 <X className="h-5 w-5" strokeWidth={1.5} />
               </button>
             </div>
-            <div className="mt-6 flex flex-1 flex-col justify-between overflow-y-auto">
+            <div className="mt-6 flex flex-1 flex-col justify-between overflow-y-auto overscroll-contain pb-4">
               {children}
             </div>
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 

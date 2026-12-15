@@ -24,78 +24,97 @@ const DRAWER_NAV_LINKS = [
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (href: string) => {
-    setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const handleNavClick = (href: string, fromDrawer = false) => {
+    if (fromDrawer) {
+      document.body.style.overflow = '';
+      setMobileMenuOpen(false);
+    }
+
+    const scrollToTarget = () => {
+      const target = document.querySelector(href);
+      if (target) {
+        const headerOffset = window.innerWidth >= 768 ? 80 : 56;
+        const elementTop = target.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: Math.max(0, elementTop - headerOffset),
+          behavior: 'smooth',
+        });
+      }
+    };
+
+    if (fromDrawer) {
+      window.setTimeout(scrollToTarget, 120);
+    } else {
+      scrollToTarget();
     }
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-20 lg:px-10">
-        {/* Zona 1: Marca em linha única */}
-        <a
-          href="#inicio"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('#inicio');
-          }}
-          className="whitespace-nowrap shrink-0 font-display text-2xl font-semibold tracking-tight text-foreground transition-colors hover:text-gold-text md:text-[1.75rem]"
-        >
-          {CONTACT_INFO.brandName}
-        </a>
-
-        {/* Zona 2: 5 links concisos em linha única */}
-        <nav
-          aria-label="Navegação principal"
-          className="hidden items-center gap-7 md:flex lg:gap-9"
-        >
-          {HEADER_NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick(link.href);
-              }}
-              className="group relative whitespace-nowrap shrink-0 py-1 text-sm font-normal tracking-wide text-muted-foreground transition-colors duration-200 hover:text-foreground"
-            >
-              {link.label}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-secondary transition-transform duration-200 group-hover:scale-x-100"
-              />
-            </a>
-          ))}
-        </nav>
-
-        {/* Zona 3: Ação principal única + Gatilho drawer mobile */}
-        <div className="flex items-center gap-3 shrink-0">
+    <>
+      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-20 lg:px-10">
+          {/* Zona 1: Marca em linha única */}
           <a
-            href={getWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
+            href="#inicio"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('#inicio');
+            }}
+            className="whitespace-nowrap shrink-0 font-display text-2xl font-semibold tracking-tight text-foreground transition-colors hover:text-gold-text md:text-[1.75rem]"
           >
-            <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
-            <span>Quero conversar com a Ceane</span>
+            {CONTACT_INFO.brandName}
           </a>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Abrir menu de navegação"
-            aria-expanded={mobileMenuOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border text-foreground transition-colors hover:bg-surface md:hidden"
+          {/* Zona 2: 5 links concisos em linha única */}
+          <nav
+            aria-label="Navegação principal"
+            className="hidden items-center gap-7 md:flex lg:gap-9"
           >
-            <Menu className="h-5 w-5" strokeWidth={1.5} />
-          </button>
-        </div>
-      </div>
+            {HEADER_NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.href);
+                }}
+                className="group relative whitespace-nowrap shrink-0 py-1 text-sm font-normal tracking-wide text-muted-foreground transition-colors duration-200 hover:text-foreground"
+              >
+                {link.label}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-secondary transition-transform duration-200 group-hover:scale-x-100"
+                />
+              </a>
+            ))}
+          </nav>
 
-      {/* Menu Mobile com Sheet / Drawer */}
+          {/* Zona 3: Ação principal única + Gatilho drawer mobile */}
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
+            >
+              <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+              <span>Quero conversar com a Ceane</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Abrir menu de navegação"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-sm border border-border text-foreground transition-colors hover:bg-surface md:hidden"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Menu Mobile com Sheet / Drawer montado via Portal fora do header */}
       <Sheet
         open={mobileMenuOpen}
         onOpenChange={setMobileMenuOpen}
@@ -108,9 +127,9 @@ export function Navbar() {
               href={link.href}
               onClick={(e) => {
                 e.preventDefault();
-                handleNavClick(link.href);
+                handleNavClick(link.href, true);
               }}
-              className="flex min-h-[48px] items-center justify-between border-b border-border/70 py-3 font-display text-2xl font-medium text-foreground transition-colors hover:text-gold-text"
+              className="flex min-h-[48px] touch-manipulation items-center justify-between border-b border-border/70 py-3 font-display text-2xl font-medium text-foreground transition-colors hover:text-gold-text"
             >
               <span>{link.label}</span>
               <span className="font-sans text-xs tabular-nums text-muted-foreground">
@@ -131,13 +150,13 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all hover:brightness-105"
+            className="flex min-h-[48px] w-full touch-manipulation items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all hover:brightness-105"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
             <span>Quero conversar com a Ceane</span>
           </a>
         </div>
       </Sheet>
-    </header>
+    </>
   );
 }
