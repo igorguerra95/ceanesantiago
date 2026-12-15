@@ -45,7 +45,7 @@ export function FaqSection({ onContactClick }: FaqSectionProps) {
               <button
                 type="button"
                 onClick={() => onContactClick()}
-                className="mt-4 inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm border border-primary px-5 py-2.5 text-sm font-normal text-foreground transition-colors duration-200 hover:bg-primary hover:text-primary-foreground"
+                className="mt-4 inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm border border-secondary/70 px-5 py-2.5 text-sm font-normal text-foreground transition-colors duration-200 hover:bg-secondary hover:text-secondary-foreground"
               >
                 <span>Entrar em contato</span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />

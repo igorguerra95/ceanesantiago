@@ -83,9 +83,9 @@ export function Hero({ onContactClick }: HeroProps) {
                 <button
                   type="button"
                   onClick={() => onContactClick()}
-                  className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-3 rounded-sm bg-primary px-7 py-3.5 text-sm font-normal tracking-wide text-primary-foreground shadow-editorial transition-all duration-200 hover:-translate-y-0.5 hover:bg-obsidian-surface hover:shadow-editorial-hover"
+                  className="inline-flex min-h-[48px] whitespace-nowrap shrink-0 items-center gap-3 rounded-sm bg-gradient-gold px-7 py-3.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
                 >
-                  <CalendarCheck className="h-4 w-4 text-secondary" strokeWidth={1.5} />
+                  <CalendarCheck className="h-4 w-4" strokeWidth={1.75} />
                   <span>Entrar em contato</span>
                 </button>
 

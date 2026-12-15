@@ -70,10 +70,10 @@ export function Navbar({ onContactClick }: NavbarProps) {
           <button
             type="button"
             onClick={() => onContactClick()}
-            className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-normal tracking-wide text-primary-foreground transition-all duration-200 hover:bg-obsidian-surface hover:shadow-editorial md:inline-flex"
+            className="hidden whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 md:inline-flex"
           >
             <span>Entrar em contato</span>
-            <ArrowUpRight className="h-4 w-4 text-secondary" strokeWidth={1.5} />
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
           </button>
 
           <button
@@ -125,10 +125,10 @@ export function Navbar({ onContactClick }: NavbarProps) {
               setMobileMenuOpen(false);
               onContactClick();
             }}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-normal tracking-wide text-primary-foreground transition-colors hover:bg-obsidian-surface"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-gradient-gold px-6 py-3 text-sm font-bold tracking-wide text-primary-foreground shadow-gold-accent transition-all hover:brightness-105"
           >
             <span>Entrar em contato</span>
-            <ArrowUpRight className="h-4 w-4 text-secondary" strokeWidth={1.5} />
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
           </button>
         </div>
       </Sheet>

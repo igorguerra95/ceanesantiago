@@ -26,39 +26,39 @@
 }
 
 :root {
-  /* 60% Neutro Alabastro Quente · 30% Superfícies Estruturais · 10% Dourado Premium & Preto Elegante */
-  --background: 42 24% 98%;
-  --foreground: 222 47% 11%; /* #0F172A */
-  --surface: 40 18% 95%;
-  --surface-elevated: 42 30% 99%;
-  --primary: 222 47% 11%; /* #0F172A */
-  --primary-foreground: 42 24% 98%;
+  /* Fundo Preto Elegante · Letras Brancas · Detalhes Dourado Premium */
+  --background: 220 20% 4%; /* #08090C */
+  --foreground: 0 0% 98%; /* #FAFAFA */
+  --surface: 220 18% 8%; /* #111318 */
+  --surface-elevated: 220 18% 10%; /* #15181F */
+  --primary: 46 65% 52%; /* #D4AF37 */
+  --primary-foreground: 220 25% 6%; /* #0B0D12 */
   --secondary: 46 65% 52%; /* #D4AF37 */
-  --secondary-foreground: 222 47% 11%;
-  --gold-text: 43 58% 34%; /* Contraste WCAG AA em fundos claros */
-  --muted: 220 14% 91%;
-  --muted-foreground: 218 22% 35%;
-  --border: 222 18% 87%;
+  --secondary-foreground: 220 25% 6%; /* #0B0D12 */
+  --gold-text: 46 70% 60%; /* Dourado luminoso com contraste WCAG AAA em fundo preto */
+  --muted: 220 15% 14%;
+  --muted-foreground: 220 10% 78%; /* Branco suave para leitura confortável */
+  --border: 46 28% 22%; /* Hairline sutil com toque dourado */
 
-  /* Superfícies escuras (#0F172A) */
-  --obsidian: 222 47% 11%; /* #0F172A */
-  --obsidian-surface: 222 40% 15%;
-  --obsidian-foreground: 42 24% 97%;
-  --obsidian-muted: 216 18% 72%;
+  /* Superfícies escuras integradas */
+  --obsidian: 220 22% 5%;
+  --obsidian-surface: 220 18% 11%;
+  --obsidian-foreground: 0 0% 98%;
+  --obsidian-muted: 220 10% 78%;
 
   /* WhatsApp & Semântica */
   --whatsapp: 142 66% 32%;
   --whatsapp-foreground: 0 0% 100%;
-  --error: 0 72% 44%;
+  --error: 0 72% 62%;
 
   /* Gradientes e sombras semânticas */
-  --gradient-gold: linear-gradient(135deg, hsl(46 65% 52%) 0%, hsl(43 58% 42%) 100%);
-  --gradient-obsidian: linear-gradient(160deg, hsl(222 47% 11%) 0%, hsl(222 42% 16%) 100%);
-  --gradient-canvas: radial-gradient(ellipse at 78% 12%, hsl(46 65% 52% / 0.08) 0%, transparent 55%),
-    linear-gradient(180deg, hsl(42 24% 98%) 0%, hsl(40 18% 96%) 100%);
+  --gradient-gold: linear-gradient(135deg, hsl(46 72% 56%) 0%, hsl(43 60% 44%) 100%);
+  --gradient-obsidian: linear-gradient(160deg, hsl(220 20% 6%) 0%, hsl(220 18% 10%) 100%);
+  --gradient-canvas: radial-gradient(ellipse at 78% 10%, hsl(46 65% 52% / 0.09) 0%, transparent 52%),
+    linear-gradient(180deg, hsl(220 20% 4%) 0%, hsl(220 22% 3%) 100%);
 
-  --shadow-subtle: 0 1px 2px hsl(222 47% 11% / 0.04), 0 8px 24px -8px hsl(222 47% 11% / 0.06);
-  --shadow-elevated: 0 4px 12px hsl(222 47% 11% / 0.06), 0 20px 44px -12px hsl(222 47% 11% / 0.12);
+  --shadow-subtle: 0 1px 2px hsl(0 0% 0% / 0.45), 0 12px 32px -10px hsl(0 0% 0% / 0.65);
+  --shadow-elevated: 0 8px 24px hsl(0 0% 0% / 0.6), 0 24px 48px -12px hsl(46 65% 52% / 0.14);
   --shadow-gold-glow: 0 8px 28px -6px hsl(46 65% 52% / 0.35);
 }
 
@@ -85,7 +85,7 @@
   }
 
   ::selection {
-    background-color: hsl(var(--secondary) / 0.28);
+    background-color: hsl(var(--secondary) / 0.32);
     color: hsl(var(--foreground));
   }
 
@@ -115,9 +115,9 @@
   box-shadow: var(--shadow-gold-glow);
 }
 
-/* Textura sutil de papel editorial */
+/* Textura sutil editorial sobre fundo preto */
 .grain-surface {
-  background-image: radial-gradient(hsl(222 47% 11% / 0.03) 1px, transparent 0);
+  background-image: radial-gradient(hsl(46 65% 52% / 0.05) 1px, transparent 0);
   background-size: 24px 24px;
 }
 

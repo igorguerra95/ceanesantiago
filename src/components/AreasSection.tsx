@@ -48,7 +48,7 @@ export function AreasSection({ onSelectArea }: AreasSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="group grid grid-cols-1 overflow-hidden rounded-sm border border-obsidian-surface bg-gradient-obsidian text-obsidian-foreground shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-editorial-hover md:grid-cols-12 lg:col-span-7"
+            className="group grid grid-cols-1 overflow-hidden rounded-sm border border-secondary/35 bg-gradient-obsidian text-obsidian-foreground shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:shadow-editorial-hover md:grid-cols-12 lg:col-span-7"
           >
             <div className="flex flex-col justify-between p-7 sm:p-9 md:col-span-7">
               <div>
@@ -256,10 +256,10 @@ export function AreasSection({ onSelectArea }: AreasSectionProps) {
                   <button
                     type="button"
                     onClick={() => onSelectArea(secondaryAreas[2].title)}
-                    className="inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-normal text-primary-foreground transition-colors duration-200 hover:bg-obsidian-surface"
+                    className="inline-flex min-h-[44px] whitespace-nowrap shrink-0 items-center gap-2 rounded-sm bg-gradient-gold px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-gold-accent transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
                   >
                     <span>Entrar em contato</span>
-                    <ArrowUpRight className="h-4 w-4 text-secondary" strokeWidth={1.5} />
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                   </button>
                 </div>
               </div>
