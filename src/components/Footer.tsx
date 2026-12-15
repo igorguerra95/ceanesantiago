@@ -33,6 +33,7 @@ export function Footer() {
                 { label: 'Sobre a Ceane', href: '#sobre' },
                 { label: 'Depoimentos', href: '#depoimentos' },
                 { label: 'Dúvidas frequentes', href: '#faq' },
+                { label: 'Artigos', href: '#artigos' },
               ].map((item) => (
                 <li key={item.href}>
                   <a

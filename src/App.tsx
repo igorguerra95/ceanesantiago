@@ -7,6 +7,7 @@ import { HowItWorksSection } from '@/src/components/HowItWorksSection';
 import { AboutSection } from '@/src/components/AboutSection';
 import { TestimonialsSection } from '@/src/components/TestimonialsSection';
 import { FaqSection } from '@/src/components/FaqSection';
+import { ArticlesSection } from '@/src/components/ArticlesSection';
 import { ContactSection } from '@/src/components/ContactSection';
 import { Footer } from '@/src/components/Footer';
 import { WhatsAppFloat } from '@/src/components/WhatsAppFloat';
@@ -31,6 +32,7 @@ export default function App() {
           <AboutSection />
           <TestimonialsSection />
           <FaqSection />
+          <ArticlesSection />
           <ContactSection />
         </main>
 

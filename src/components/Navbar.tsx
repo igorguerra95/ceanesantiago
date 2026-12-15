@@ -5,9 +5,9 @@ import { Sheet } from '@/src/components/ui/Primitives';
 
 const HEADER_NAV_LINKS = [
   { label: 'Início', href: '#inicio' },
-  { label: 'Identificação', href: '#identificacao' },
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'Sobre', href: '#sobre' },
+  { label: 'Artigos', href: '#artigos' },
   { label: 'Dúvidas', href: '#faq' },
 ];
 
@@ -19,6 +19,7 @@ const DRAWER_NAV_LINKS = [
   { label: 'Depoimentos', href: '#depoimentos' },
   { label: 'Para quem é', href: '#para-quem-e' },
   { label: 'Dúvidas frequentes', href: '#faq' },
+  { label: 'Artigos', href: '#artigos' },
 ];
 
 export function Navbar() {
