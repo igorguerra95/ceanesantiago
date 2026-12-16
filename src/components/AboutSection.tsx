@@ -30,10 +30,10 @@ export function AboutSection() {
             </div>
             <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground sm:text-sm">
               <div className="flex flex-col">
-                <span className="font-display text-lg font-bold italic text-gold-foil">
+                <span className="font-display text-lg font-semibold italic text-gold-text">
                   {CONTACT_INFO.brandName}
                 </span>
-                <span className="text-[10.5px] font-black tracking-[0.22em] uppercase text-white">
+                <span className="mt-0.5 text-[10.5px] font-bold tracking-[0.22em] uppercase text-white">
                   {CONTACT_INFO.subtitleRole}
                 </span>
               </div>
@@ -53,10 +53,7 @@ export function AboutSection() {
               06. Sobre a Ceane
             </p>
             <h2 className="font-display text-4xl leading-[1.06] font-medium text-foreground sm:text-5xl lg:text-[3.4rem]">
-              Prazer, eu sou a{' '}
-              <span className="italic font-bold text-gold-foil">
-                Ceane Santiago
-              </span>
+              Prazer, eu sou a Ceane Santiago
             </h2>
 
             <div className="space-y-5 pt-1 text-base leading-[1.85] text-muted-foreground sm:text-lg">

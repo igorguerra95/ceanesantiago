@@ -225,23 +225,23 @@ export function BrandSignature({
         } ${className}`}
       >
         <span className="inline-flex items-center gap-1.5">
-          <GoldSparkle className="h-2.5 w-2.5 opacity-90" />
-          <span className="font-display text-[1.48rem] leading-none font-bold tracking-[0.015em] text-gold-foil md:text-[1.78rem]">
+          <GoldSparkle className="h-2.5 w-2.5 opacity-95" />
+          <span className="font-display text-[1.5rem] leading-none font-semibold tracking-tight text-gold-text md:text-[1.75rem]">
             Ceane Santiago
           </span>
-          <GoldSparkle className="h-2 w-2 opacity-75" />
+          <GoldSparkle className="h-2 w-2 opacity-80" />
         </span>
         <span className="mt-1 flex w-full items-center gap-2">
           <span
             aria-hidden="true"
-            className="h-px flex-1 bg-gradient-to-r from-secondary/85 via-secondary/45 to-transparent"
+            className="h-px flex-1 bg-gradient-to-r from-secondary/80 via-secondary/40 to-transparent"
           />
-          <span className="text-[10px] leading-none font-black tracking-[0.24em] uppercase text-white md:text-[10.5px]">
+          <span className="text-[9.5px] leading-none font-bold tracking-[0.22em] uppercase text-white md:text-[10px]">
             Terapeuta TRG
           </span>
           <span
             aria-hidden="true"
-            className="h-px w-4 bg-gradient-to-l from-secondary/85 to-transparent"
+            className="h-px w-4 bg-gradient-to-l from-secondary/80 to-transparent"
           />
         </span>
       </span>
@@ -257,17 +257,17 @@ export function BrandSignature({
       >
         <div className="inline-flex items-center gap-2">
           <GoldSparkle className="h-3 w-3" />
-          <span className="font-display text-[1.6rem] leading-none font-bold italic tracking-[0.02em] text-gold-foil sm:text-[1.8rem]">
+          <span className="font-display text-2xl leading-none font-semibold italic tracking-wide text-gold-text sm:text-[1.7rem]">
             Ceane Santiago
           </span>
-          <GoldSparkle className="h-2.5 w-2.5 opacity-80" />
+          <GoldSparkle className="h-2.5 w-2.5 opacity-85" />
         </div>
-        <div className="mt-1.5 flex items-center gap-2.5">
+        <div className="mt-1.5 flex items-center gap-2">
           <span
             aria-hidden="true"
             className="h-px w-6 bg-gradient-to-r from-secondary to-secondary/30"
           />
-          <span className="text-[10.5px] leading-none font-black tracking-[0.24em] uppercase text-white">
+          <span className="text-[10px] leading-none font-bold tracking-[0.22em] uppercase text-white">
             Terapeuta TRG
           </span>
           <span
@@ -286,22 +286,22 @@ export function BrandSignature({
       } ${className}`}
     >
       <div className="mb-1.5 flex items-center gap-2" aria-hidden="true">
-        <span className="h-px w-8 bg-gradient-to-r from-transparent to-secondary/85" />
+        <span className="h-px w-8 bg-gradient-to-r from-transparent to-secondary/80" />
         <GoldSparkle className="h-2.5 w-2.5" />
-        <span className="h-px w-16 bg-gradient-to-r from-secondary/85 to-transparent" />
+        <span className="h-px w-16 bg-gradient-to-r from-secondary/80 to-transparent" />
       </div>
       <div className="inline-flex items-center gap-2">
-        <span className="font-display text-3xl leading-none font-bold italic tracking-[0.015em] text-gold-foil sm:text-[2.4rem]">
+        <span className="font-display text-3xl leading-none font-semibold italic text-gold-text sm:text-4xl">
           Ceane Santiago
         </span>
-        <GoldSparkle className="h-3 w-3 opacity-85" />
+        <GoldSparkle className="h-3 w-3 opacity-90" />
       </div>
       <div className="mt-2 flex items-center gap-2.5">
         <span
           aria-hidden="true"
-          className="h-px w-6 bg-gradient-to-r from-secondary/85 to-secondary/20"
+          className="h-px w-6 bg-gradient-to-r from-secondary/80 to-secondary/20"
         />
-        <span className="text-[11.5px] leading-none font-black tracking-[0.26em] uppercase text-white">
+        <span className="text-[10.5px] leading-none font-bold tracking-[0.22em] uppercase text-white sm:text-[11px]">
           Terapeuta TRG
         </span>
         <span

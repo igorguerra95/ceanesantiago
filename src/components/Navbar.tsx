@@ -143,10 +143,10 @@ export function Navbar() {
 
         <div className="mt-8 space-y-4 border-t border-border pt-6">
           <div className="space-y-1 text-sm text-muted-foreground">
-            <p className="font-display text-xl font-bold text-gold-foil">
+            <p className="font-display text-2xl font-semibold text-gold-text">
               {CONTACT_INFO.brandName}
             </p>
-            <p className="text-[11px] font-black tracking-[0.2em] uppercase text-white">
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-white">
               {CONTACT_INFO.subtitleRole}
             </p>
             <p className="pt-1">{CONTACT_INFO.credentialShort}</p>
