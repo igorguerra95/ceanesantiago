@@ -652,10 +652,10 @@ export function ArticlesSection() {
                         article.authors
                       ) : (
                         <span className="inline-flex flex-col leading-tight not-italic">
-                          <span className="font-display text-base font-semibold italic text-gold-foil">
+                          <span className="font-display text-base font-bold italic text-gold-foil">
                             Ceane Santiago
                           </span>
-                          <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gold-soft">
+                          <span className="text-[10.5px] font-black tracking-[0.2em] uppercase text-white">
                             Terapeuta TRG
                           </span>
                         </span>
@@ -801,10 +801,10 @@ export function ArticlesSection() {
 
                     <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
                       <div>
-                        <p className="font-display text-2xl font-semibold italic text-gold-foil">
+                        <p className="font-display text-2xl font-bold italic text-gold-foil">
                           Ceane Santiago
                         </p>
-                        <p className="text-[10px] font-bold tracking-[0.24em] uppercase text-gold-soft">
+                        <p className="text-[10.5px] font-black tracking-[0.24em] uppercase text-white">
                           Terapeuta TRG
                         </p>
                         <p className="mt-1.5 text-xs text-muted-foreground">
