@@ -648,9 +648,18 @@ export function ArticlesSection() {
                         isLead ? 'text-obsidian-muted' : 'text-muted-foreground'
                       }`}
                     >
-                      {article.authors
-                        ? article.authors
-                        : 'Por Ceane Santiago, Terapeuta'}
+                      {article.authors ? (
+                        article.authors
+                      ) : (
+                        <span className="inline-flex flex-col leading-tight not-italic">
+                          <span className="font-display text-base font-semibold italic text-gold-foil">
+                            Ceane Santiago
+                          </span>
+                          <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gold-soft">
+                            Terapeuta TRG
+                          </span>
+                        </span>
+                      )}
                     </span>
 
                     <div className="flex flex-wrap items-center gap-4">
@@ -792,10 +801,13 @@ export function ArticlesSection() {
 
                     <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
                       <div>
-                        <p className="font-display text-xl italic text-gold-text">
-                          Ceane Santiago, Terapeuta TRG
+                        <p className="font-display text-2xl font-semibold italic text-gold-foil">
+                          Ceane Santiago
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-[10px] font-bold tracking-[0.24em] uppercase text-gold-soft">
+                          Terapeuta TRG
+                        </p>
+                        <p className="mt-1.5 text-xs text-muted-foreground">
                           {readingArticle.pdfUrl
                             ? 'Quer entender como a Terapia TRG pode ajudar você hoje?'
                             : 'Se este texto conversou com o que você vive hoje, vamos conversar.'}

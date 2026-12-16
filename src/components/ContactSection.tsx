@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Instagram, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Globe, Instagram, MessageCircle, ShieldCheck } from 'lucide-react';
 import { CONTACT_INFO, getWhatsAppUrl } from '@/src/data/therapyData';
 
 export function ContactSection() {
@@ -56,15 +56,15 @@ export function ContactSection() {
             </div>
 
             <p className="max-w-md text-xs leading-relaxed text-obsidian-muted sm:text-sm">
-              Resposta em até 24 horas. Atendimento online dedicado para Belém,
-              Ananindeua, Marituba e região.
+              Resposta em até 24 horas. Atendimento 100% online em português, de onde
+              você estiver.
             </p>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-secondary/25 pt-7 text-xs text-obsidian-muted sm:text-sm">
             <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-secondary" strokeWidth={1.5} />
-              <span>Belém, Região Metropolitana e todo o Pará</span>
+              <Globe className="h-4 w-4 text-secondary" strokeWidth={1.5} />
+              <span>Atendimento online em todo o Brasil e exterior</span>
             </span>
             <span className="inline-flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-secondary" strokeWidth={1.5} />

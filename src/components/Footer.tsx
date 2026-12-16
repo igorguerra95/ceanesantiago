@@ -1,5 +1,6 @@
 import React from 'react';
 import { CONTACT_INFO, getWhatsAppUrl } from '@/src/data/therapyData';
+import { BrandSignature } from '@/src/components/ui/Primitives';
 
 export function Footer() {
   const scrollToSection = (href: string) => {
@@ -14,10 +15,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 border-b border-secondary/20 pb-10 md:grid-cols-12">
           <div className="space-y-3 md:col-span-5">
-            <p className="font-display text-2xl font-semibold text-obsidian-foreground">
-              {CONTACT_INFO.fullTitle}
-            </p>
-            <p className="max-w-sm text-sm leading-relaxed text-obsidian-muted">
+            <BrandSignature size="lg" />
+            <p className="max-w-sm pt-1 text-sm leading-relaxed text-obsidian-muted">
               {CONTACT_INFO.tagline}
             </p>
             <p className="text-xs text-gold-soft">{CONTACT_INFO.credentialShort}</p>
@@ -76,10 +75,10 @@ export function Footer() {
               </a>
             </p>
             <p className="text-xs text-obsidian-muted">
-              {CONTACT_INFO.regionLabel} · Atendimento 100% online
+              Atendimento 100% online · {CONTACT_INFO.regionLabel}
             </p>
             <p className="text-xs text-obsidian-muted/80">
-              {CONTACT_INFO.serviceCoverage}
+              Para todas as regiões do Brasil e brasileiros pelo mundo
             </p>
           </div>
         </div>

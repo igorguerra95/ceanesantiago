@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO, getWhatsAppUrl } from '@/src/data/therapyData';
-import { Sheet } from '@/src/components/ui/Primitives';
+import { BrandSignature, Sheet } from '@/src/components/ui/Primitives';
 
 const HEADER_NAV_LINKS = [
   { label: 'Início', href: '#inicio' },
@@ -34,7 +34,7 @@ export function Navbar() {
     const scrollToTarget = () => {
       const target = document.querySelector(href);
       if (target) {
-        const headerOffset = window.innerWidth >= 768 ? 80 : 56;
+        const headerOffset = window.innerWidth >= 768 ? 80 : 64;
         const elementTop = target.getBoundingClientRect().top + window.scrollY;
         window.scrollTo({
           top: Math.max(0, elementTop - headerOffset),
@@ -53,17 +53,18 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-20 lg:px-10">
-          {/* Zona 1: Marca em linha única */}
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-20 lg:px-10">
+          {/* Zona 1: Marca dourada ornamental com subtítulo Terapeuta TRG */}
           <a
             href="#inicio"
+            aria-label="Ceane Santiago — Terapeuta TRG"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('#inicio');
             }}
-            className="whitespace-nowrap shrink-0 font-display text-2xl font-semibold tracking-tight text-foreground transition-colors hover:text-gold-text md:text-[1.75rem]"
+            className="whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.015]"
           >
-            {CONTACT_INFO.brandName}
+            <BrandSignature size="header" />
           </a>
 
           {/* Zona 2: 5 links concisos em linha única */}
@@ -142,8 +143,13 @@ export function Navbar() {
 
         <div className="mt-8 space-y-4 border-t border-border pt-6">
           <div className="space-y-1 text-sm text-muted-foreground">
-            <p className="font-bold text-foreground">{CONTACT_INFO.fullTitle}</p>
-            <p>{CONTACT_INFO.credentialShort}</p>
+            <p className="font-display text-xl font-semibold text-gold-foil">
+              {CONTACT_INFO.brandName}
+            </p>
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-soft">
+              {CONTACT_INFO.subtitleRole}
+            </p>
+            <p className="pt-1">{CONTACT_INFO.credentialShort}</p>
             <p>{CONTACT_INFO.regionLabel}</p>
             <p className="tabular-nums">{CONTACT_INFO.whatsappDisplay}</p>
             <p>

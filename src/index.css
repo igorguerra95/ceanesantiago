@@ -101,6 +101,21 @@
   background-image: var(--gradient-gold);
 }
 
+.text-gold-foil {
+  background-image: linear-gradient(
+    118deg,
+    #C78D24 0%,
+    #F7DF9A 26%,
+    #E4AF46 50%,
+    #FFF1C4 74%,
+    #CF952D 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(228, 175, 70, 0.22));
+}
+
 .bg-gradient-obsidian {
   background-image: var(--gradient-obsidian);
 }

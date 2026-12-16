@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Instagram, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO, IMAGES, getWhatsAppUrl } from '@/src/data/therapyData';
-import { EditorialImage } from '@/src/components/ui/Primitives';
+import { BrandSignature, EditorialImage } from '@/src/components/ui/Primitives';
 
 export function AboutSection() {
   return (
@@ -22,16 +22,21 @@ export function AboutSection() {
               <EditorialImage
                 src={IMAGES.retratoOficial}
                 alt="Ceane Santiago, Terapeuta TRG, registro CITRG 20.447"
-                fallbackTitle="Ceane Santiago, Terapeuta"
+                fallbackTitle="Ceane Santiago · Terapeuta TRG"
                 aspectClassName="aspect-[3/4]"
                 imgClassName="object-top"
                 className="border-0"
               />
             </div>
             <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground sm:text-sm">
-              <span className="font-display italic">
-                {CONTACT_INFO.fullTitle}
-              </span>
+              <div className="flex flex-col">
+                <span className="font-display text-lg font-semibold italic text-gold-foil">
+                  {CONTACT_INFO.brandName}
+                </span>
+                <span className="text-[10px] font-bold tracking-[0.22em] uppercase text-gold-soft">
+                  {CONTACT_INFO.subtitleRole}
+                </span>
+              </div>
               <span className="tabular-nums text-gold-text">CITRG nº 20.447</span>
             </figcaption>
           </motion.figure>
@@ -48,7 +53,10 @@ export function AboutSection() {
               06. Sobre a Ceane
             </p>
             <h2 className="font-display text-4xl leading-[1.06] font-medium text-foreground sm:text-5xl lg:text-[3.4rem]">
-              Prazer, eu sou a Ceane Santiago
+              Prazer, eu sou a{' '}
+              <span className="italic font-semibold text-gold-foil">
+                Ceane Santiago
+              </span>
             </h2>
 
             <div className="space-y-5 pt-1 text-base leading-[1.85] text-muted-foreground sm:text-lg">
@@ -86,11 +94,9 @@ export function AboutSection() {
 
             <div className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-6">
               <div>
-                <p className="font-display text-3xl font-medium italic text-gold-text">
-                  {CONTACT_INFO.fullTitle}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {CONTACT_INFO.credentialShort}
+                <BrandSignature size="lg" />
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Registro profissional · CITRG nº 20.447
                 </p>
               </div>
 

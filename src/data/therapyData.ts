@@ -59,7 +59,8 @@ export const TESTIMONIAL_SCREENSHOTS = [
 
 export const CONTACT_INFO = {
   brandName: 'Ceane Santiago',
-  fullTitle: 'Ceane Santiago, Terapeuta',
+  subtitleRole: 'Terapeuta TRG',
+  fullTitle: 'Ceane Santiago · Terapeuta TRG',
   tagline: 'Como Voltar a Sentir Leveza, sem precisar ser forte o tempo todo',
   whatsappDisplay: '+55 (94) 99181-0117',
   whatsappDigits: '5594991810117',
@@ -70,9 +71,8 @@ export const CONTACT_INFO = {
   credentialShort: 'Terapeuta TRG · CITRG nº 20.447',
   credentialFull:
     'Terapeuta TRG com especialização em regulação emocional, registro no CITRG nº 20.447 (Conselho Internacional de Terapia de Reprocessamento Generativo).',
-  regionLabel: 'Belém e região · PA',
-  serviceCoverage:
-    'Belém, Ananindeua, Marituba, Benevides, Santa Bárbara e Castanhal',
+  regionLabel: 'Todo o Brasil e exterior',
+  serviceCoverage: 'todo o Brasil e brasileiros no exterior',
 } as const;
 
 export function getWhatsAppUrl(customMessage?: string): string {
@@ -86,7 +86,7 @@ export const HERO_HIGHLIGHTS = [
   {
     value: 100,
     suffix: '%',
-    label: 'Atendimento online para Belém e região, sem trânsito',
+    label: 'Atendimento online para todo o Brasil e exterior',
   },
   {
     value: 50,
@@ -184,10 +184,10 @@ export const HOW_IT_WORKS_STEPS = [
 ] as const;
 
 export const TRUST_MARKERS = [
-  '100% online, sem deslocamento',
-  'Atendimento para Belém, Ananindeua, Marituba e região',
+  '100% online, de onde você estiver',
+  'Atendimento em todo o Brasil e no exterior',
   'Sigilo total, ética profissional',
-  'Horários flexíveis para sua rotina',
+  'Horários flexíveis para o seu fuso',
 ] as const;
 
 export const WHAT_CHANGES_ITEMS = [
@@ -230,10 +230,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Se você sente que está carregando mais do que consegue, já é motivo suficiente. Não existe um "nível certo" de cansaço para pedir ajuda. Na primeira conversa a gente entende o seu momento.',
   },
   {
-    id: 'belem-e-regiao',
-    question: 'Atende em Belém e região metropolitana?',
+    id: 'brasil-e-exterior',
+    question: 'Atende online em todo o Brasil e no exterior?',
     answer:
-      'Sim. O atendimento é 100% online para Belém, Ananindeua, Marituba, Benevides, Santa Bárbara, Castanhal e região, permitindo que você cuide de si no conforto de casa e sem perder tempo no trânsito — além de acolher também quem está em outras cidades.',
+      'Sim. O atendimento é 100% online por vídeo para qualquer cidade do Brasil e também para brasileiros que moram no exterior, com horários flexíveis pensados para o seu fuso e no conforto de onde você estiver.',
   },
   {
     id: 'por-onde-comecar',

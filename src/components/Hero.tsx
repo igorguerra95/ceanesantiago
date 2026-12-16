@@ -7,7 +7,7 @@ import {
   IMAGES,
   getWhatsAppUrl,
 } from '@/src/data/therapyData';
-import { CountUp, EditorialImage } from '@/src/components/ui/Primitives';
+import { BrandSignature, CountUp, EditorialImage } from '@/src/components/ui/Primitives';
 
 const heroContainerVariants = {
   hidden: { opacity: 0 },
@@ -58,7 +58,7 @@ export function Hero() {
                 variants={heroItemVariants}
                 className="text-xs font-bold tracking-[0.04em] text-gold-text sm:text-sm"
               >
-                Terapia online em Belém e região · Para quem cuida de todo mundo
+                Terapia online em todo o Brasil e exterior · Para quem cuida de todo mundo
               </motion.p>
 
               <motion.h1
@@ -141,8 +141,8 @@ export function Hero() {
               <div className="relative flex-1 overflow-hidden rounded-sm border border-secondary/35 bg-surface shadow-editorial">
                 <EditorialImage
                   src={IMAGES.heroBlazer}
-                  alt="Ceane Santiago, terapeuta, sorrindo, de blazer"
-                  fallbackTitle="Ceane Santiago, Terapeuta"
+                  alt="Ceane Santiago, terapeuta TRG, sorrindo, de blazer"
+                  fallbackTitle="Ceane Santiago · Terapeuta TRG"
                   aspectClassName="aspect-[4/3] lg:h-full lg:aspect-auto"
                   imgClassName="object-[50%_20%]"
                   className="border-0"
@@ -150,18 +150,18 @@ export function Hero() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian/80 via-obsidian/25 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-obsidian/90 via-obsidian/40 to-transparent"
                 />
-                <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between text-xs text-obsidian-foreground">
-                  <span className="font-display text-lg italic tracking-wide">
-                    {CONTACT_INFO.fullTitle}
+                <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-end justify-between">
+                  <BrandSignature size="overlay" />
+                  <span className="hidden text-[11px] tabular-nums text-gold-soft/90 sm:inline">
+                    CITRG nº 20.447
                   </span>
-                  <span className="h-px w-10 bg-secondary" aria-hidden="true" />
                 </div>
               </div>
               <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-display text-sm italic">
-                  Atendimento online para Belém, Ananindeua, Marituba e região
+                  Atendimento online em todo o Brasil e exterior
                 </span>
                 <span className="tabular-nums">50 min</span>
               </figcaption>

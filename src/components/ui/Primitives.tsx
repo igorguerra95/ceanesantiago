@@ -118,9 +118,7 @@ export function Sheet({ open, onOpenChange, title, children }: SheetProps) {
             className="relative z-10 flex h-dvh w-[min(86vw,360px)] flex-col border-l border-border bg-background px-6 py-6 shadow-editorial-hover"
           >
             <div className="flex shrink-0 items-center justify-between border-b border-border pb-4">
-              <span className="font-display text-2xl font-semibold tracking-tight text-foreground">
-                {title}
-              </span>
+              <BrandSignature size="header" />
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
@@ -172,7 +170,7 @@ export function EditorialImage({
             {fallbackTitle}
           </span>
           <span className="mt-2 text-xs text-obsidian-muted">
-            Ceane Santiago, Terapeuta
+            Ceane Santiago · Terapeuta TRG
           </span>
         </div>
       ) : (
@@ -186,6 +184,131 @@ export function EditorialImage({
           className={`h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.02] ${imgClassName}`}
         />
       )}
+    </div>
+  );
+}
+
+interface BrandSignatureProps {
+  size?: 'header' | 'overlay' | 'lg';
+  align?: 'left' | 'center';
+  className?: string;
+}
+
+function GoldSparkle({ className = 'h-2.5 w-2.5' }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      className={`shrink-0 text-gold-soft ${className}`}
+    >
+      <path
+        d="M8 0.5L9.7 6.3L15.5 8L9.7 9.7L8 15.5L6.3 9.7L0.5 8L6.3 6.3L8 0.5Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export function BrandSignature({
+  size = 'header',
+  align = 'left',
+  className = '',
+}: BrandSignatureProps) {
+  const isCenter = align === 'center';
+
+  if (size === 'header') {
+    return (
+      <span
+        className={`inline-flex flex-col ${
+          isCenter ? 'items-center text-center' : 'items-start text-left'
+        } ${className}`}
+      >
+        <span className="inline-flex items-center gap-1.5">
+          <GoldSparkle className="h-2.5 w-2.5 opacity-90" />
+          <span className="font-display text-[1.42rem] leading-none font-semibold tracking-[0.015em] text-gold-foil md:text-[1.72rem]">
+            Ceane Santiago
+          </span>
+          <GoldSparkle className="h-2 w-2 opacity-75" />
+        </span>
+        <span className="mt-1 flex w-full items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="h-px flex-1 bg-gradient-to-r from-secondary/80 via-secondary/45 to-transparent"
+          />
+          <span className="text-[9.5px] leading-none font-bold tracking-[0.26em] uppercase text-gold-soft md:text-[10px]">
+            Terapeuta TRG
+          </span>
+          <span
+            aria-hidden="true"
+            className="h-px w-4 bg-gradient-to-l from-secondary/80 to-transparent"
+          />
+        </span>
+      </span>
+    );
+  }
+
+  if (size === 'overlay') {
+    return (
+      <div
+        className={`inline-flex flex-col ${
+          isCenter ? 'items-center text-center' : 'items-start text-left'
+        } ${className}`}
+      >
+        <div className="inline-flex items-center gap-2">
+          <GoldSparkle className="h-3 w-3" />
+          <span className="font-display text-2xl leading-none font-semibold italic tracking-[0.02em] text-gold-foil sm:text-[1.7rem]">
+            Ceane Santiago
+          </span>
+          <GoldSparkle className="h-2.5 w-2.5 opacity-80" />
+        </div>
+        <div className="mt-1.5 flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="h-px w-6 bg-gradient-to-r from-secondary to-secondary/30"
+          />
+          <span className="text-[10px] leading-none font-bold tracking-[0.26em] uppercase text-gold-soft">
+            Terapeuta TRG
+          </span>
+          <span
+            aria-hidden="true"
+            className="h-px w-8 bg-gradient-to-r from-secondary/60 to-transparent"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`inline-flex flex-col ${
+        isCenter ? 'items-center text-center' : 'items-start text-left'
+      } ${className}`}
+    >
+      <div className="mb-1.5 flex items-center gap-2" aria-hidden="true">
+        <span className="h-px w-8 bg-gradient-to-r from-transparent to-secondary/80" />
+        <GoldSparkle className="h-2.5 w-2.5" />
+        <span className="h-px w-16 bg-gradient-to-r from-secondary/80 to-transparent" />
+      </div>
+      <div className="inline-flex items-center gap-2">
+        <span className="font-display text-3xl leading-none font-semibold italic tracking-[0.015em] text-gold-foil sm:text-[2.3rem]">
+          Ceane Santiago
+        </span>
+        <GoldSparkle className="h-3 w-3 opacity-85" />
+      </div>
+      <div className="mt-2 flex items-center gap-2.5">
+        <span
+          aria-hidden="true"
+          className="h-px w-6 bg-gradient-to-r from-secondary/80 to-secondary/20"
+        />
+        <span className="text-[11px] leading-none font-bold tracking-[0.28em] uppercase text-gold-soft">
+          Terapeuta TRG
+        </span>
+        <span
+          aria-hidden="true"
+          className="h-px w-10 bg-gradient-to-r from-secondary/70 to-transparent"
+        />
+      </div>
     </div>
   );
 }
